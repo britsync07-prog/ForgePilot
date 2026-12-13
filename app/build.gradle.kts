@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.prebot.forgepilot"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.prebot.forgepilot"
