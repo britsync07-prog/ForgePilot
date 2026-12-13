@@ -38,6 +38,7 @@ class Look(
     val sendColor: ((OcColors) -> Color)? = null,
 )
 
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 private fun v(res: Int, w: Int) = Font(res, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 
 /** Red Hat Display Bold: the ForgePilot and almost wordmarks in the new design, Latin only (OFL). */
