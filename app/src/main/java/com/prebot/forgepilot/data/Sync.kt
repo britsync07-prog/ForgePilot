@@ -150,7 +150,7 @@ object Sync {
         http.newCall(req).execute().use { r ->
             if (!r.isSuccessful) error("memory: HTTP ${r.code}") // i18n-ignore
             val tmp = File(Graph.paths.downloads, "sync-memory").apply { deleteRecursively(); mkdirs() }
-            MemoryIO.unzip(r.body.byteStream(), tmp)
+            MemoryIO.unzip(r.body?.byteStream() ?: error("Empty sync response"), tmp)
             // a computer that merges against the last sync sends the result to take as is (removals included)
             if (r.header("X-Memory-Exact") == "1") MemoryIO.replaceWith(tmp, Memory.dir()) else MemoryIO.import(tmp, Memory.dir()) // i18n-ignore
             tmp.deleteRecursively()
@@ -175,12 +175,12 @@ object Sync {
     private fun get(url: String, password: String): String =
         http.newCall(Request.Builder().url(url).header("Authorization", Credentials.basic("opencode", password)).build()).execute().use {
             if (!it.isSuccessful) error("HTTP ${it.code}")
-            it.body.string()
+            it.body?.string().orEmpty()
         }
 
     private fun post(url: String, password: String, body: okhttp3.RequestBody) =
         http.newCall(Request.Builder().url(url).header("Authorization", Credentials.basic("opencode", password)).post(body).build()).execute().use {
-            if (!it.isSuccessful) error("HTTP ${it.code}: ${it.body.string().take(200)}")
+            if (!it.isSuccessful) error("HTTP ${it.code}: ${it.body?.string().orEmpty().take(200)}")
         }
 
     private fun JsonObjectOf(text: String) = com.prebot.forgepilot.api.OcJson.parseToJsonElement(text) as JsonObject

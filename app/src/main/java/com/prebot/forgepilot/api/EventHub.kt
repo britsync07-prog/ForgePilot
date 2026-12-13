@@ -73,7 +73,7 @@ class EventHub(private val api: OpenCodeApi, private val runtime: RuntimeControl
                 onOpen()
                 connected.value = true
                 generation.value++
-                val src = r.body.source()
+                val src = r.body?.source() ?: error("Empty event stream response")
                 val data = StringBuilder()
                 while (true) {
                     val line = src.readUtf8Line() ?: break

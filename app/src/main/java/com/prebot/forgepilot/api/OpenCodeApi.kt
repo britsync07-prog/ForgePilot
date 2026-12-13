@@ -73,7 +73,7 @@ class OpenCodeApi(private val prefs: Prefs) {
             ?: if (method == "GET" || method == "DELETE" && body == null) null else "{}".toRequestBody(jsonType)
         val req = request(path, query).method(method, rb).build()
         return http.newCall(req).await().use { r ->
-            val text = withContext(Dispatchers.IO) { r.body.string() }
+            val text = withContext(Dispatchers.IO) { r.body?.string().orEmpty() }
             if (!r.isSuccessful) throw ApiException(r.code, errorText(text, r.code))
             if (text.isBlank()) null else runCatching { OcJson.parseToJsonElement(text) }.getOrNull()
         }
@@ -93,7 +93,7 @@ class OpenCodeApi(private val prefs: Prefs) {
     private val healthHttp by lazy { http.newBuilder().callTimeout(2, TimeUnit.SECONDS).build() }
 
     suspend fun healthVersionOrThrow(): String? = healthHttp.newCall(request("/global/health").build()).await().use { r ->
-        val text = withContext(Dispatchers.IO) { r.body.string() }
+        val text = withContext(Dispatchers.IO) { r.body?.string().orEmpty() }
         if (!r.isSuccessful) throw ApiException(r.code, "health ${r.code}")
         (runCatching { OcJson.parseToJsonElement(text) as? JsonObject }.getOrNull())?.takeIf { it.bool("healthy") == true }?.str("version")
     }
@@ -118,7 +118,7 @@ class OpenCodeApi(private val prefs: Prefs) {
     suspend fun probe(url: String, password: String): String {
         val req = Request.Builder().url(url.trimEnd('/') + "/global/health").header("Authorization", Credentials.basic("opencode", password)).build()
         return http.newCall(req).await().use { r ->
-            val text = withContext(Dispatchers.IO) { r.body.string() }
+            val text = withContext(Dispatchers.IO) { r.body?.string().orEmpty() }
             when {
                 r.code == 401 -> throw ApiException(401, "Wrong password")
                 !r.isSuccessful -> throw ApiException(r.code, "Server answered ${r.code}")
@@ -270,7 +270,7 @@ class OpenCodeApi(private val prefs: Prefs) {
         val body = OcJson.encodeToString(JsonElement.serializer(), buildJsonObject { put("method", method); code?.let { put("code", it) } }).toRequestBody(jsonType)
         val req = request("/provider/$providerId/oauth/callback").post(body).build()
         longHttp.newCall(req).await().use { r ->
-            val text = withContext(Dispatchers.IO) { r.body.string() }
+            val text = withContext(Dispatchers.IO) { r.body?.string().orEmpty() }
             if (!r.isSuccessful) throw ApiException(r.code, errorText(text, r.code))
         }
     }

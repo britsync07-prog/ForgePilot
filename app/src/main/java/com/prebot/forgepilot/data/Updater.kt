@@ -85,7 +85,7 @@ object Updater {
             // 403/429: the API's limit of 60 checks an hour per address, which a whole mobile network shares
             if (r.code == 403 || r.code == 429) return fromFeed()
             if (!r.isSuccessful) error("GitHub answered HTTP ${r.code}")
-            r.body.string()
+            r.body?.string().orEmpty()
         }
         return Json.parseToJsonElement(body).jsonArray.mapNotNull { e ->
             val o = e.jsonObject
@@ -110,7 +110,7 @@ object Updater {
         val req = Request.Builder().url("https://github.com/$REPO/releases.atom").header("User-Agent", "opencode-mobile").build()
         val xml = http.newCall(req).execute().use { r ->
             if (!r.isSuccessful) error("GitHub answered HTTP ${r.code}")
-            r.body.string()
+            r.body?.string().orEmpty()
         }
         return Regex("<entry>(.*?)</entry>", RegexOption.DOT_MATCHES_ALL).findAll(xml).mapNotNull { m ->
             val e = m.groupValues[1]

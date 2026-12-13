@@ -62,6 +62,6 @@ object Downloader {
     fun getText(url: String): String =
         client.newCall(Request.Builder().url(url).header("User-Agent", "opencode-mobile").build()).execute().use {
             if (!it.isSuccessful) error("GET $url: HTTP ${it.code}")
-            it.body.string()
+            it.body?.string().orEmpty()
         }
 }
