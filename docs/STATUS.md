@@ -12,6 +12,9 @@ Date: 2026-12-13
 - Changed the Android namespace/application ID to `com.prebot.forgepilot`.
 - Changed the pairing scheme to `forgepilot://connect`.
 - Updated app-owned user-facing branding and helper tooling.
+- Created and pushed the public GitHub repository: `britsync07-prog/ForgePilot`.
+- Added GitHub Actions verification for JDK 21, Android API 36, unit tests, and debug APK packaging.
+- Verified the workflow successfully at run `49114547417`; the uploaded debug APK was 17,766,750 bytes.
 
 ## Not yet started
 
@@ -19,10 +22,12 @@ Date: 2026-12-13
 - No device install/smoke test has been completed.
 - No release signing or distribution configuration exists.
 
-## Current blocker
+## Current limitations
 
-The host has Java 8 shims but no working JDK 21. A project-local Temurin 21 download was attempted but did not complete within the execution window. Install or finish JDK 21, set `JAVA_HOME`, and run `:app:assembleDebug`.
+- The local Windows host still has no working JDK 21, so the APK was built on GitHub Actions rather than locally.
+- Screenshot tests require a graphical/Robolectric environment and are not the headless CI gate; non-visual tests pass.
+- No physical Android device install or QR pairing test has been performed from this workspace.
 
 ## Next action
 
-Run the ForgePilot debug build, install it on an Android device, then smoke-test local and remote modes from `docs/PROJECT_PLAN.md`.
+Install the verified debug APK from the GitHub Actions artifact on an Android device, then smoke-test local and remote modes from `docs/PROJECT_PLAN.md`.
