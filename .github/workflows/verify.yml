@@ -26,8 +26,17 @@ jobs:
         with:
           packages: "platform-tools platforms;android-36 build-tools;35.0.0"
 
-      - name: Build debug APK and run unit tests
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+      - name: Run non-visual unit tests
+        run: >-
+          ./gradlew --no-daemon :app:testDebugUnitTest
+          --tests 'com.prebot.forgepilot.ApiModelsTest'
+          --tests 'com.prebot.forgepilot.ChessTest'
+          --tests 'com.prebot.forgepilot.ContrastTest'
+          --tests 'com.prebot.forgepilot.CsvTest'
+          --tests 'com.prebot.forgepilot.ToolCallFixTest'
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

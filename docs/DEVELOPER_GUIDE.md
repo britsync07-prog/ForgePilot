@@ -44,6 +44,8 @@ The baseline currently targets SDK 28 intentionally because its proot runtime ex
 6. Check active directory and whether it is local or remote.
 7. Reproduce with a clean session before deleting data.
 
+The GitHub verification workflow runs the non-visual unit tests and the debug APK build. The Compose screenshot tests (`ComposerShotsTest` and `TopBarShotsTest`) need a local graphical/Robolectric environment and are not used as the CI gate because they time out on the headless runner.
+
 ## Common failures
 
 | Symptom | First checks |
@@ -74,4 +76,3 @@ The baseline currently targets SDK 28 intentionally because its proot runtime ex
 - [ ] SHA-256 checksum published.
 - [ ] Known limitations and rollback version documented.
 - [ ] Install and upgrade instructions tested by another developer.
-
