@@ -11,7 +11,24 @@ import kotlin.reflect.KProperty
 
 /** App settings. Each field is Compose state stored in SharedPreferences. */
 class Prefs(ctx: Context) {
+    private val context = ctx
     private val sp: SharedPreferences = ctx.getSharedPreferences("oc", Context.MODE_PRIVATE)
+
+    private fun secret(key: String, def: String): String {
+        val value = Secrets.get(context, key)
+        val old = sp.getString(key, null)
+        if (old != null) {
+            if (value == null) {
+                Secrets.put(context, key, old)
+                if (Secrets.get(context, key) == old) sp.edit().remove(key).apply()
+            } else {
+                sp.edit().remove(key).apply()
+            }
+        }
+        return value ?: old ?: def
+    }
+
+    private fun putSecret(key: String, value: String) = Secrets.put(context, key, value)
 
     init {
         // chat background, quick replies, borrowed looks and the mascot's own vibration are gone: drop what they kept
@@ -176,7 +193,9 @@ class Prefs(ctx: Context) {
     var updateAuto by bool("update_auto", true)          // check GitHub releases on launch
     var autoResume by bool("auto_resume", false)          // a task cut off by a stopped server continues by itself
     var phoneTools by bool("phone_tools", true)          // "phone" MCP: the agent can act on this phone
-    var phoneToken by str("phone_token", "")
+    var phoneToken: String
+        get() = secret("phone_token", "")
+        set(value) = putSecret("phone_token", value)
     var phoneToolsOff by str("phone_tools_off", "")      // disabled tools, comma-separated
     var liveNotify by bool("live_notify", true)          // notification with work progress and permission buttons
     var busyIds by str("busy_ids", "")                   // sessions that were running at the last known state
@@ -186,7 +205,9 @@ class Prefs(ctx: Context) {
     var appIcon by str("app_icon", "look_cloud")
     var uiScale by str("ui_scale", "100")             // 90 | 100 | 110 | 120
     var incognitoIds by str("incognito_ids", "")
-    var devicesJson by str("devices", "[]")
+    var devicesJson: String
+        get() = secret("devices", "[]")
+        set(value) = putSecret("devices", value)
     var memoryEnabled by bool("memory_enabled", true)
     var memoryCustom by str("memory_custom", "")
     /** Save on its own (true) or only when asked to "remember". */
@@ -269,14 +290,14 @@ class Prefs(ctx: Context) {
 
     val serverPassword: String
         get() {
-            var p = sp.getString("server_password", null)
+            var p: String? = secret("server_password", "").takeIf { it.isNotEmpty() }
             if (p == null) {
                 val chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
                 val r = SecureRandom()
                 p = (1..32).map { chars[r.nextInt(chars.length)] }.joinToString("")
-                sp.edit().putString("server_password", p).apply()
+                putSecret("server_password", p)
             }
-            return p
+            return p!!
         }
 
     fun pinnedSet(): Set<String> = pinned.split(',').filter { it.isNotBlank() }.toSet()
