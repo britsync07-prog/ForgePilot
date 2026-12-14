@@ -360,7 +360,7 @@ fun ProfileScreen(nav: Nav) {
 /** The project's own places on the web. */
 object Links {
     const val ALMOST = "https://almost-apps.vercel.app/en"
-    const val SITE = "$ALMOST/download/ForgePilot"
+    const val SITE = "https://github.com/britsync07-prog/ForgePilot/releases"
     const val TELEGRAM = "https://t.me/almost_offi"
     const val SPONSOR = "https://t.me/AIWorldXD"
 }
@@ -375,7 +375,7 @@ fun AboutScreen(nav: Nav) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 32.dp)) {
             // who made it and where to follow it; a row without a link yet stays hidden
             SettingsGroup {
-                SettingsRow("ForgePilot on the web", subtitle = "almost-apps.vercel.app", icon = Ic.Globe, onClick = { open(Links.SITE) })
+                SettingsRow("ForgePilot on the web", subtitle = "github.com/britsync07-prog/ForgePilot/releases", icon = Ic.Globe, onClick = { open(Links.SITE) })
                 SettingsRow("Made by almost", subtitle = "Other apps from the same hands", icon = Ic.Cloud, onClick = { open(Links.ALMOST) })
                 if (Links.TELEGRAM.isNotBlank()) SettingsRow("Telegram channel", subtitle = "almost_offi: news and test builds", icon = Ic.Chat, onClick = { open(Links.TELEGRAM) })
                 if (Links.SPONSOR.isNotBlank()) SettingsRow("Sponsor", subtitle = "AIWorldXD on Telegram", icon = Ic.Sparkle, onClick = { open(Links.SPONSOR) })
