@@ -44,6 +44,12 @@ The baseline currently targets SDK 28 intentionally because its proot runtime ex
 6. Check active directory and whether it is local or remote.
 7. Reproduce with a clean session before deleting data.
 
+## OpenCode remote pairing
+
+Run `sh tools/connect-qr.sh` on the computer. It delegates to OpenCode's official `opencode pair --remote` command. OpenCode prints a QR payload with a tunnel URL and a five-minute, one-use pairing code. ForgePilot redeems the code at `/auth/connect/{code}` and stores the returned session token in `Device.token`.
+
+The legacy `forgepilot://connect` URL with an address and password is still accepted for manual/LAN connections. Do not put an OpenCode server password into an official pairing QR.
+
 The GitHub verification workflow runs the non-visual unit tests and the debug APK build. The Compose screenshot tests (`ComposerShotsTest` and `TopBarShotsTest`) need a local graphical/Robolectric environment and are not used as the CI gate because they time out on the headless runner.
 
 ## Common failures

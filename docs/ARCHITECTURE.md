@@ -10,7 +10,7 @@ Application graph / device selector
         |
         +--> Local OpenCodeApi --> 127.0.0.1 --> ServerService --> proot --> Ubuntu rootfs --> opencode serve
         |
-        +--> Remote OpenCodeApi --> LAN/TLS URL + password --> opencode serve on computer
+        +--> Remote OpenCodeApi --> OpenCode tunnel URL + pairing session token --> opencode serve on computer
         |
         +--> EventHub --> SSE /global/event --> chat/session state
 ```
@@ -34,12 +34,12 @@ Application graph / device selector
 
 ## Remote pairing flow
 
-1. Computer runs `opencode serve` with a password.
-2. The connection helper produces a QR/deep link containing server connection data.
-3. Phone scans or opens the link, asks for confirmation, and validates the server.
-4. Device metadata is stored locally and selected as active.
-5. API base URL/password are taken from the active device.
-6. SSE reconnects when network/server state changes.
+1. Computer runs `opencode pair --remote`.
+2. OpenCode enables its remote tunnel after consent and prints a QR payload containing `{code, urls}`.
+3. Phone scans the payload, asks for confirmation, and redeems `GET /auth/connect/{code}`.
+4. OpenCode returns a one-use-derived session token; ForgePilot stores it in `Device.token`.
+5. API and SSE requests use Basic auth with username `opencode` and that session token.
+6. Legacy ForgePilot URL/password links remain supported for local/manual setups.
 
 ## State isolation
 
@@ -52,8 +52,8 @@ Application graph / device selector
 ## Security boundaries
 
 - OpenCode can execute commands and edit files; pairing is equivalent to granting control of the selected workspace.
-- QR data and passwords are secrets. Do not include them in analytics, logs, screenshots, bug reports, or URLs shared outside the trusted flow.
-- Prefer LAN/TLS/VPN for remote mode. Do not document port forwarding as a default setup.
+- QR pairing codes and session tokens are secrets. Do not include them in analytics, logs, screenshots, bug reports, or URLs shared outside the trusted flow.
+- The official remote tunnel keeps OpenCode's local server password out of the QR. The OpenCode tunnel service remains an external dependency of `opencode pair --remote`.
 - Phone tools are capabilities and need per-feature enable/disable controls.
 - Downloaded rootfs and binaries must be pinned and checksum-verified.
 - Release builds need reproducible dependency/version records.
@@ -87,4 +87,3 @@ Application graph / device selector
 **Reason:** Local and remote servers expose the same OpenCode API. A device-aware API/EventHub avoids duplicate screens and keeps behavior consistent.
 
 **Trade-off:** Each feature must declare whether it is local-only, remote-safe, or server-capability-dependent.
-

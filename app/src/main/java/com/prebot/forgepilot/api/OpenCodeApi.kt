@@ -36,7 +36,7 @@ class ApiException(val code: Int, message: String) : IOException(message)
 /** REST API client for the local `opencode serve` (OpenCode 1.x). */
 class OpenCodeApi(private val prefs: Prefs) {
     val baseUrl get() = Graph.devices.active()?.url ?: "http://127.0.0.1:${prefs.serverPort}"
-    private val password get() = Graph.devices.active()?.password ?: prefs.serverPassword
+    private val credential get() = Graph.devices.active()?.let { Graph.devices.credential(it) } ?: prefs.serverPassword
     private val jsonType = "application/json".toMediaType()
 
     val http: OkHttpClient = OkHttpClient.Builder()
@@ -52,7 +52,7 @@ class OpenCodeApi(private val prefs: Prefs) {
         val url = (baseUrl + path).toHttpUrl().newBuilder().apply {
             query.forEach { (k, v) -> if (v != null) addQueryParameter(k, v) }
         }.build()
-        return Request.Builder().url(url).header("Authorization", Credentials.basic("opencode", password))
+        return Request.Builder().url(url).header("Authorization", Credentials.basic("opencode", credential))
     }
 
     private suspend fun Call.await(): Response = suspendCancellableCoroutine { c ->
@@ -99,8 +99,8 @@ class OpenCodeApi(private val prefs: Prefs) {
     }
 
     /** Checks another server before switching to it: does it answer and does the password fit. null means fine, otherwise the reason. */
-    suspend fun reachable(url: String, password: String): String? = try {
-        val req = Request.Builder().url("$url/global/health").header("Authorization", Credentials.basic("opencode", password)).build()
+    suspend fun reachable(url: String, password: String, token: String? = null): String? = try {
+        val req = Request.Builder().url("$url/global/health").header("Authorization", Credentials.basic("opencode", token ?: password)).build()
         healthHttp.newBuilder().connectTimeout(4, TimeUnit.SECONDS).readTimeout(4, TimeUnit.SECONDS).build().newCall(req).await().use { r ->
             when {
                 r.code == 401 -> "Wrong password"
@@ -115,8 +115,8 @@ class OpenCodeApi(private val prefs: Prefs) {
     } catch (_: Exception) { null }
 
     /** Checks a remote server's address and password before saving; returns the OpenCode version or throws with the reason. */
-    suspend fun probe(url: String, password: String): String {
-        val req = Request.Builder().url(url.trimEnd('/') + "/global/health").header("Authorization", Credentials.basic("opencode", password)).build()
+    suspend fun probe(url: String, password: String, token: String? = null): String {
+        val req = Request.Builder().url(url.trimEnd('/') + "/global/health").header("Authorization", Credentials.basic("opencode", token ?: password)).build()
         return http.newCall(req).await().use { r ->
             val text = withContext(Dispatchers.IO) { r.body?.string().orEmpty() }
             when {
@@ -124,6 +124,20 @@ class OpenCodeApi(private val prefs: Prefs) {
                 !r.isSuccessful -> throw ApiException(r.code, "Server answered ${r.code}")
                 else -> (runCatching { OcJson.parseToJsonElement(text) as? JsonObject }.getOrNull())?.str("version") ?: "unknown"
             }
+        }
+    }
+
+    /** Redeems OpenCode's one-use pairing code. The returned token is valid for the server session lifetime. */
+    suspend fun redeemPairing(url: String, code: String): String {
+        val request = Request.Builder()
+            .url(url.trimEnd('/') + "/auth/connect/" + java.net.URLEncoder.encode(code, "UTF-8"))
+            .header("Accept", "application/json")
+            .build()
+        return http.newCall(request).await().use { r ->
+            val text = withContext(Dispatchers.IO) { r.body?.string().orEmpty() }
+            if (!r.isSuccessful) throw ApiException(r.code, "Pairing failed: ${errorText(text, r.code)}")
+            (runCatching { OcJson.parseToJsonElement(text) as? JsonObject }.getOrNull())?.str("token")
+                ?: throw ApiException(500, "Pairing response did not contain a session token")
         }
     }
 

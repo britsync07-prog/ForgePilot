@@ -87,18 +87,19 @@ object Sync {
 
     /** One computer: null when it isn't there, otherwise how many chats moved. */
     private suspend fun syncWith(d: Device): Int? {
+        val credential = Graph.devices.credential(d)
         val url = okhttp3.HttpUrl.Builder().scheme("http").host(d.url.toHttpHost()).port(d.url.toPort() + 1).build().toString().trimEnd('/')
-        val info = runCatching { JsonObjectOf(get("$url/sync/info", d.password)) }.getOrNull() ?: return null
+        val info = runCatching { JsonObjectOf(get("$url/sync/info", credential)) }.getOrNull() ?: return null
         val theirChats = (info["chats"] as? JsonPrimitive)?.content ?: return null
         val here = "http://127.0.0.1:${prefs.serverPort}" to prefs.serverPassword
-        val there = d.url.trimEnd('/') to d.password
+        val there = d.url.trimEnd('/') to credential
         val ledger = Ledger(d.id)
         val busyHere = Graph.chats.statuses.value.filterValues { it != "idle" }.keys
         val busyThere = runCatching { JsonObjectOf(get("${there.first}/session/status", there.second)).keys }.getOrDefault(emptySet())
         var moved = 0
 
         for ((id, upd) in chats(here, CHAT_DIR)) if (id !in busyHere && ledger["l:$id"] != upd) {
-            post("$url/sync/import", d.password, export(here, CHAT_DIR, id).toString().toRequestBody(JSON))
+            post("$url/sync/import", credential, export(here, CHAT_DIR, id).toString().toRequestBody(JSON))
             moved++
         }
         for ((id, upd) in chats(there, theirChats)) if (id !in busyThere && ledger["r:$id"] != upd) {
@@ -110,7 +111,7 @@ object Sync {
         chats(there, theirChats).forEach { (id, u) -> ledger["r:$id"] = u }
         ledger.save()
 
-        syncMemory(url, d.password)
+        syncMemory(url, credential)
         if (moved > 0) runCatching { Graph.chats.refreshSessions() }
         return moved
     }

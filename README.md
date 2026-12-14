@@ -35,3 +35,7 @@ $env:JAVA_HOME = "C:\path\to\jdk-21"
 ```
 
 The debug APK will be written to `app/build/outputs/apk/debug/`.
+
+## Remote pairing
+
+Run `sh tools/connect-qr.sh` on the computer hosting OpenCode, then scan the displayed QR in ForgePilot. This uses OpenCode's `pair --remote` tunnel, one-use pairing code, and session token. The computer must remain online.
