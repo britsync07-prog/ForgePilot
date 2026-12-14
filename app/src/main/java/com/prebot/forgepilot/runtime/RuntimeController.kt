@@ -39,7 +39,7 @@ class RuntimeController(
     }
 
     val state = MutableStateFlow<RuntimeState>(
-        if (!paths.localSupported || prefs.runtimeReady && paths.opencodeBin.exists()) RuntimeState.Stopped else RuntimeState.NotInstalled
+        if (!paths.localSupported || prefs.runtimeReady && paths.rootfsReady && paths.opencodeBin.exists()) RuntimeState.Stopped else RuntimeState.NotInstalled
     )
     val log = MutableStateFlow<List<String>>(emptyList())
 
@@ -147,7 +147,7 @@ class RuntimeController(
             f.delete()
             f.writeText(text)
         }
-        Dns.write(paths, Dns.servers(app))
+        if (!Dns.write(paths, Dns.servers(app))) logLine("DNS setup failed")
         w("/etc/hosts", "127.0.0.1 localhost\n::1 localhost ip6-localhost\n")
         w("/etc/hostname", "opencode-mobile\n")
         // apt inside proot can't drop privileges to the _apt user.

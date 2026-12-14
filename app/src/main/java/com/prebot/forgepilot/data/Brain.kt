@@ -18,18 +18,22 @@ object Brain {
     private val configDir: File get() = Graph.paths.host("/root/.config/opencode")
 
     /** Copies the plugin into the environment; the server loads it when it starts. */
-    fun install() {
-        runCatching {
+    fun install(): Boolean {
+        if (runCatching {
             val bytes = Graph.app.assets.open("brain/$PLUGIN").use { it.readBytes() }
             val f = File(configDir, "plugin/$PLUGIN")
             f.parentFile?.mkdirs()
             if (!f.exists() || !f.readBytes().contentEquals(bytes)) f.writeBytes(bytes)
-        }
-        writeSettings()
+        }.isFailure) return false
+        return writeSettingsResult()
     }
 
     fun writeSettings() {
-        runCatching {
+        writeSettingsResult()
+    }
+
+    private fun writeSettingsResult(): Boolean {
+        return runCatching {
             val p = Graph.prefs
             configDir.mkdirs()
             File(configDir, "ForgePilot-brain.json").writeText(buildJsonObject {
@@ -37,6 +41,6 @@ object Brain {
                 put("pruneChars", p.brainPrune.toIntOrNull() ?: 8000)
                 put("helpers", buildJsonArray { })
             }.toString())
-        }
+        }.isSuccess
     }
 }
