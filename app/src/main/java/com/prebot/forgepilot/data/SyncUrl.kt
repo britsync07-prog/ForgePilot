@@ -1,6 +1,6 @@
 package com.prebot.forgepilot.data
 
-/** The URL that serves /sync/* for a paired device. */
+/** The URL that serves the sync endpoints for a paired device. */
 fun syncBase(paired: String): String {
     val value = paired.trim().trimEnd('/')
     if (value.startsWith("https://", ignoreCase = true)) return Net.enforce(value).trimEnd('/')
