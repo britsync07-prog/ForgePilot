@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.prebot.forgepilot.Graph
+import com.prebot.forgepilot.api.OcJson
 
 /**
  * Connecting to a computer by QR code. The code holds a link
@@ -23,8 +24,8 @@ object ConnectLink {
         // OpenCode `pair --remote` QR payload: {"code":"...","urls":["https://..."]}.
         val json = runCatching { OcJson.parseToJsonElement(raw.trim()) as? kotlinx.serialization.json.JsonObject }.getOrNull()
         val code = (json?.get("code") as? kotlinx.serialization.json.JsonPrimitive)?.content?.takeIf { it.isNotBlank() }
-        val url = ((json?.get("urls") as? kotlinx.serialization.json.JsonArray)?.firstOrNull() as? kotlinx.serialization.json.JsonPrimitive)?.content
-        if (code != null && !url.isNullOrBlank()) return Offer("OpenCode", Devices.normalize(url), code = code)
+        val serverUrl = ((json?.get("urls") as? kotlinx.serialization.json.JsonArray)?.firstOrNull() as? kotlinx.serialization.json.JsonPrimitive)?.content
+        if (code != null && !serverUrl.isNullOrBlank()) return Offer("OpenCode", Devices.normalize(serverUrl), code = code)
         val u = Uri.parse(raw.trim())
         if (u.scheme.equals("http", true) || u.scheme.equals("https", true)) {
             val code = u.pathSegments.lastOrNull()?.takeIf { u.path?.contains("/auth/connect/") == true }
