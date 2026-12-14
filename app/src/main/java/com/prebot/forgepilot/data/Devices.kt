@@ -54,8 +54,7 @@ class Devices(private val prefs: Prefs) {
 
     companion object {
         fun normalize(raw: String): String {
-            var u = raw.trim().trimEnd('/')
-            if (!u.startsWith("http://") && !u.startsWith("https://")) u = "http://$u"
+            var u = Net.enforce(Net.normalize(raw))
             // address without a port: the default opencode serve port
             val hostPart = u.substringAfter("://").substringBefore('/')
             if (!hostPart.contains(':') && u.startsWith("http://")) u = u.replaceFirst(hostPart, "$hostPart:4096")

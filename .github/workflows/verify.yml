@@ -35,6 +35,7 @@ jobs:
           --tests 'com.prebot.forgepilot.CsvTest'
           --tests 'com.prebot.forgepilot.ToolCallFixTest'
           --tests 'com.prebot.forgepilot.SecretsTest'
+          --tests 'com.prebot.forgepilot.NetTest'
 
       - name: Build debug APK
         run: ./gradlew --no-daemon :app:assembleDebug

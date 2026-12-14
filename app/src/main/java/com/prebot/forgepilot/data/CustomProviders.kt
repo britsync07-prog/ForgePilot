@@ -53,8 +53,7 @@ object CustomProviders {
 
     /** "http://host:11434" for Ollama becomes ".../v1"; a trailing slash goes. */
     fun normalize(kind: Kind, url: String): String {
-        var u = url.trim().trimEnd('/')
-        if (u.isNotEmpty() && !u.startsWith("http")) u = "http://$u"
+        var u = Net.normalize(url).trimEnd('/')
         if (kind == Kind.Ollama && !u.endsWith("/v1")) u += "/v1"
         return u
     }
@@ -63,7 +62,7 @@ object CustomProviders {
 
     /** Asks the server which models it has (GET /models); an empty list when it doesn't say. */
     suspend fun fetchModels(kind: Kind, base: String, key: String): List<Model> = withContext(Dispatchers.IO) {
-        val c = java.net.URL("$base/models").openConnection() as java.net.HttpURLConnection
+        val c = java.net.URL("${Net.enforce(base)}/models").openConnection() as java.net.HttpURLConnection
         c.connectTimeout = 8000; c.readTimeout = 15000
         if (key.isNotBlank()) {
             if (kind == Kind.Anthropic) { c.setRequestProperty("x-api-key", key); c.setRequestProperty("anthropic-version", "2023-06-01") }
