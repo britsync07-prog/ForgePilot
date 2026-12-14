@@ -40,6 +40,12 @@ jobs:
           --tests 'com.prebot.forgepilot.ContrastTest'
           --tests 'com.prebot.forgepilot.CsvTest'
           --tests 'com.prebot.forgepilot.ToolCallFixTest'
+          --tests 'com.prebot.forgepilot.SecretsTest'
+          --tests 'com.prebot.forgepilot.NetTest'
+          --tests 'com.prebot.forgepilot.ConnectLinkTest'
+          --tests 'com.prebot.forgepilot.DevicesUrlTest'
+          --tests 'com.prebot.forgepilot.PairingStateTest'
+          --tests 'com.prebot.forgepilot.SyncUrlTest'
 
       - name: Decode release keystore
         env:
