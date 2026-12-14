@@ -88,7 +88,7 @@ object Sync {
     /** One computer: null when it isn't there, otherwise how many chats moved. */
     private suspend fun syncWith(d: Device): Int? {
         val credential = Graph.devices.credential(d)
-        val url = okhttp3.HttpUrl.Builder().scheme("http").host(d.url.toHttpHost()).port(d.url.toPort() + 1).build().toString().trimEnd('/')
+        val url = syncBase(d.url)
         val info = runCatching { JsonObjectOf(get("$url/sync/info", credential)) }.getOrNull() ?: return null
         val theirChats = (info["chats"] as? JsonPrimitive)?.content ?: return null
         val here = "http://127.0.0.1:${prefs.serverPort}" to prefs.serverPassword
@@ -186,6 +186,4 @@ object Sync {
 
     private fun JsonObjectOf(text: String) = com.prebot.forgepilot.api.OcJson.parseToJsonElement(text) as JsonObject
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
-    private fun String.toHttpHost() = removePrefix("http://").removePrefix("https://").substringBefore('/').substringBeforeLast(':')
-    private fun String.toPort() = removePrefix("http://").removePrefix("https://").substringBefore('/').substringAfterLast(':', "").toIntOrNull() ?: 4096
 }

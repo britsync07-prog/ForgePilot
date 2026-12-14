@@ -39,6 +39,7 @@ jobs:
           --tests 'com.prebot.forgepilot.ConnectLinkTest'
           --tests 'com.prebot.forgepilot.DevicesUrlTest'
           --tests 'com.prebot.forgepilot.PairingStateTest'
+          --tests 'com.prebot.forgepilot.SyncUrlTest'
 
       - name: Build debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
