@@ -1,6 +1,6 @@
 name: Release ForgePilot
 
-on:
+'on':
   push:
     tags:
       - 'v*'
@@ -139,9 +139,7 @@ jobs:
             echo "Could not determine versionName from app/build.gradle.kts" >&2
             exit 1
           }
-          NOTES="ForgePilot ${VERSION}
-
-Install: download the APK matching your device architecture and install it."
+          NOTES="$(printf 'ForgePilot %s\n\nInstall: download the APK matching your device architecture and install it.' "$VERSION")"
           ARM64="ForgePilot-mobile-${ASSET_REF}.apk"
           ARMV7="ForgePilot-mobile-${ASSET_REF}-armv7.apk"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
