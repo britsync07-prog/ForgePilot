@@ -3,6 +3,4 @@
 <full-backup-content>
     <include domain="file" path="vault" />
     <include domain="sharedpref" path="oc.xml" />
-    <include domain="sharedpref" path="oc_secrets.xml" />
-    <exclude domain="sharedpref" path="oc_secrets.xml" />
 </full-backup-content>
