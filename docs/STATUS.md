@@ -1,6 +1,6 @@
 # Implementation Status
 
-Date: 2026-12-13
+Date: 2026-12-14
 
 ## Completed
 
@@ -15,10 +15,12 @@ Date: 2026-12-13
 - Created and pushed the public GitHub repository: `britsync07-prog/ForgePilot`.
 - Added GitHub Actions verification for JDK 21, Android API 36, unit tests, and debug APK packaging.
 - Verified the workflow successfully at run `49114547417`; the uploaded debug APK was 17,766,750 bytes.
+- Added OpenCode official remote pairing support: QR JSON `{code, urls}`, one-use `/auth/connect/{code}` redemption, and per-device session-token authentication.
+- Replaced the old helper's generated LAN password server with `opencode pair --remote`.
+- Verified the pairing changes in CI run `49240857822`: unit tests, Kotlin compilation, debug APK build, and artifact upload all passed.
 
 ## Not yet started
 
-- No release signing or distribution configuration exists.
 - No device install/smoke test has been completed.
 - No release signing or distribution configuration exists.
 
