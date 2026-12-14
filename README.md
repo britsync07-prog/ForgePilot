@@ -39,3 +39,9 @@ The debug APK will be written to `app/build/outputs/apk/debug/`.
 ## Remote pairing
 
 Run `sh tools/connect-qr.sh` on the computer hosting OpenCode, then scan the displayed QR in ForgePilot. This uses OpenCode's `pair --remote` tunnel, one-use pairing code, and session token. The computer must remain online.
+
+### What is verified, and what still needs a phone
+
+Parsing, URL normalization, and the confirmation state are unit-tested in CI.
+The live flow—scan -> redeem -> GET /global/health -> SSE reconnect -> revoke—
+requires a real phone plus a real computer and is not covered by CI.
