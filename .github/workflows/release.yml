@@ -145,7 +145,7 @@ jobs:
             echo "Could not determine versionName from app/build.gradle.kts" >&2
             exit 1
           }
-          NOTES="$(printf 'ForgePilot %s\n\n**Which file**\n\n- `ForgePilot-mobile-%s.apk` ??? for nearly every phone made since 2016 (64-bit ARM).\n- `ForgePilot-mobile-%s-armv7.apk` ??? for older 32-bit ARM phones.\n\n**Upgrading from an older build?** Uninstall ForgePilot first. This release is signed with a new key, so Android will refuse to install over the old copy. Uninstalling clears local chats and settings.\n\n**What is not proven yet:** real QR pairing against a live server has not been tested on a physical phone.' "$VERSION" "$RELEASE_TAG" "$RELEASE_TAG")"
+          NOTES="$(printf 'ForgePilot %s\n\n**Which file**\n\n- `ForgePilot-mobile-%s.apk` - for nearly every phone made since 2016 (64-bit ARM).\n- `ForgePilot-mobile-%s-armv7.apk` - for older 32-bit ARM phones.\n\n**Upgrading from an older build?** Uninstall ForgePilot first. This release is signed with a new key, so Android will refuse to install over the old copy. Uninstalling clears local chats and settings.\n\n**What is not proven yet:** real QR pairing against a live server has not been tested on a physical phone.' "$VERSION" "$RELEASE_TAG" "$RELEASE_TAG")"
           ARM64="ForgePilot-mobile-${ASSET_REF}.apk"
           ARMV7="ForgePilot-mobile-${ASSET_REF}-armv7.apk"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
