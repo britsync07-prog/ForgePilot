@@ -130,6 +130,27 @@ class OpenCodeApi(private val prefs: Prefs) {
         }
     }
 
+    /**
+     * Redeems the one-time payload emitted by `opencode pair` / `opencode pair --remote`.
+     * OpenCode deliberately leaves this endpoint unauthenticated: the short-lived pairing
+     * code is the credential. The returned token is then used as the Basic-auth password
+     * for all normal API and SSE requests.
+     */
+    suspend fun redeemPairing(url: String, code: String): String {
+        val endpoint = url.trimEnd('/') + "/auth/connect/" + java.net.URLEncoder.encode(code, "UTF-8")
+        val req = Request.Builder()
+            .url(endpoint)
+            .header("Accept", "application/json")
+            .build()
+        return http.newCall(req).await().use { r ->
+            val text = withContext(Dispatchers.IO) { r.body.string() }
+            if (!r.isSuccessful) throw ApiException(r.code, "Pairing failed (${r.code})")
+            val obj = runCatching { OcJson.parseToJsonElement(text) as? JsonObject }.getOrNull()
+            obj?.str("token")?.takeIf { it.isNotBlank() }
+                ?: throw ApiException(r.code, "OpenCode returned no pairing token")
+        }
+    }
+
     // ---------- sessions ----------
 
     /** [roots]: chats only, without the helper sessions their agents started (those count toward [limit] otherwise). */
