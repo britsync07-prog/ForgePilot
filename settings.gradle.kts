@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "forgepilot"
+rootProject.name = "opencode-mobile"
 include(":app")

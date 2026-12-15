@@ -2,7 +2,7 @@
 5 hours	5 horas
 7 days	7 dias
 About	Sobre
-About forgepilot	Sobre o forgepilot
+About cl0udly	Sobre o cl0udly
 Access	Acesso
 Account	Conta
 Achievement unlocked:	Conquista desbloqueada:
@@ -211,7 +211,7 @@ Interrupted	Interrompido
 Interrupted: 	Interrompido: 
 I promise I'm not a ghost.	Juro que não sou um fantasma.
 I see dead code.	Eu vejo código morto.
-It's a-me, forgepilot.	It's a-me, forgepilot!
+It's a-me, cl0udly.	It's a-me, cl0udly!
 It's dangerous to code alone.	É perigoso codar sozinho.
 It's just a refactor.	É só um refactor.
 It's not a bug, it's a weather event.	Não é bug, é fenômeno climático.
@@ -285,7 +285,7 @@ Narrow	Estreito
 Neutral grey, like the desktop app on this PC	Cinza neutro, como o app de desktop neste PC
 New	Novo
 New chat	Novo chat
-New games with the cloud in Settings → forgepilot	Novos jogos com a nuvem em Configurações → forgepilot
+New games with the cloud in Settings → cl0udly	Novos jogos com a nuvem em Configurações → cl0udly
 New line	Nova linha
 New task	Nova tarefa
 Next	Próximo
@@ -334,7 +334,7 @@ Open in default browser	Abrir no navegador padrão
 Open links in built-in browser	Abrir links no navegador interno
 Open links in the built-in browser	Abrir links no navegador interno
 Opens Changes when a session edits files.	Abre Alterações quando uma sessão edita arquivos.
-Opens forgepilot when you log in.	Abre o forgepilot quando você faz login.
+Opens cl0udly when you log in.	Abre o cl0udly quando você faz login.
 Open the folder	Abrir a pasta
 Outfit	Visual
 Outfits	Visuais
@@ -482,7 +482,7 @@ Text size	Tamanho do texto
 That's nice.	Que bom.
 That tickles!	Isso faz cócegas!
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. 	O agente roda em um contêiner Linux (Ubuntu via proot) direto no seu dispositivo: sem precisar de computador. 
-The assistant is forgepilot	O assistente é o forgepilot
+The assistant is cl0udly	O assistente é o cl0udly
 The cloud is fine.	A nuvem tá de boa.
 The cloud is just someone else's phone.	A nuvem é só o celular de outra pessoa.
 The floor is lava.	O chão é lava.
@@ -544,8 +544,8 @@ What are we building today?	O que a gente constrói hoje?
 What are we making?	O que a gente vai criar?
 What it remembers	O que ele lembra
 What shall we write today?	O que vamos escrever hoje?
-What should forgepilot call you?	Como o forgepilot deve chamar você?
-What should forgepilot know about you?	O que o forgepilot deve saber sobre você?
+What should cl0udly call you?	Como o cl0udly deve chamar você?
+What should cl0udly know about you?	O que o cl0udly deve saber sobre você?
 What's new	Novidades
 What's the case?	Qual é o caso?
 What's the plan?	Qual é o plano?
@@ -571,7 +571,7 @@ Writing	Escrevendo
 Yes, delete all notes	Sim, excluir todas as notas
 You	Você
 You came to visit!	Você veio me visitar!
-Your forgepilot	Seu forgepilot
+Your cl0udly	Seu cl0udly
 your computer	seu computador
 You're up to date	Você está em dia
 Your name	Seu nome
@@ -603,7 +603,7 @@ Go back to the previous version	Voltar para a versão anterior
 Go back	Voltar
 No previous version yet	Ainda não há versão anterior
 the models did not load	os modelos não carregaram
-the forgepilot plugin did not load	o plugin forgepilot não carregou
+the cl0udly plugin did not load	o plugin cl0udly não carregou
 no opencode binary in the archive	nenhum binário do OpenCode no arquivo
 it did not start	ele não iniciou
 Remember this?	Lembrar disso?
@@ -743,15 +743,15 @@ Theme copied	Tema copiado
 Paste	Colar
 Reflect	Refletir
 No chats in this time yet. Come back after a few.	Ainda não há chats nesse período. Volte depois de alguns.
-Your time with forgepilot	Seu tempo com o forgepilot
+Your time with cl0udly	Seu tempo com o cl0udly
 Most active day	Dia mais ativo
 Peak hour	Horário de pico
-Days with forgepilot	Dias com o forgepilot
+Days with cl0udly	Dias com o cl0udly
 Longest streak	Maior sequência
 Chats per day	Chats por dia
 What about	Sobre o quê
 Folders	Pastas
-forgepilot can put this into words: it starts a chat with these numbers and your chat names.	O forgepilot pode colocar isso em palavras: ele inicia um chat com esses números e os nomes dos seus chats.
+cl0udly can put this into words: it starts a chat with these numbers and your chat names.	O cl0udly pode colocar isso em palavras: ele inicia um chat com esses números e os nomes dos seus chats.
 Write my summary	Escrever meu resumo
 Starting…	Iniciando…
 Couldn't start the chat	Não foi possível iniciar o chat
@@ -849,8 +849,8 @@ Split replies into sections	Dividir respostas em seções
 Drawing a chart…	Desenhando um gráfico…
 Drawing a picture…	Desenhando uma imagem…
 Something else	Outra coisa
-forgepilot has a new look	O forgepilot tem um visual novo
-forgepilot is updated	O forgepilot foi atualizado
+cl0udly has a new look	O cl0udly tem um visual novo
+cl0udly is updated	O cl0udly foi atualizado
 Calm paper colors, bigger menus, smoother chat. Made in the almost style.	Cores de papel calmas, menus maiores, chat mais suave. No estilo almost.
 Here is what changed in this version.	Veja o que mudou nesta versão.
 Got it	Entendi
@@ -1018,7 +1018,7 @@ Files that OpenCode creates in your sessions will show up here.	Os arquivos que 
 Find and fix a bug in my project	Encontre e corrija um bug no meu projeto
 Find it in the OpenCode console under API Keys. It starts with “oc_sk_”.	Encontre-o no console do OpenCode em API Keys. Começa com “oc_sk_”.
 Finish in your browser	Conclua no seu navegador
-First rule of forgepilot:	Primeira regra do forgepilot:
+First rule of cl0udly:	Primeira regra do cl0udly:
 Fit more on the screen	Caiba mais na tela
 Fixed: the "OK" error and the used-up free limit with GitHub Copilot, broken replies from GPT-OSS	Corrigido: o erro “OK” e o limite gratuito esgotado com o GitHub Copilot, respostas quebradas do GPT-OSS
 Folder name	Nome da pasta
@@ -1212,7 +1212,7 @@ Pictures/OpenCode	Imagens/OpenCode
 Pinned on top	Fixado no topo
 Plan mode	Modo planejamento
 Plan my week from a messy list	Planeje minha semana a partir de uma lista bagunçada
-Play with forgepilot while you wait ›	Brinque com o forgepilot enquanto espera ›
+Play with cl0udly while you wait ›	Brinque com o cl0udly enquanto espera ›
 Pollinations no longer works without a key. Pick another model.	Pollinations não funciona mais sem uma chave. Escolha outro modelo.
 Português (Brasil)	Português (Brasil)
 Progress on lock screen	Progresso na tela de bloqueio
@@ -1330,7 +1330,7 @@ Tell it something	Diga algo a ele
 Temperature 0–2 (empty: the model's default)	Temperatura 0–2 (vazio: padrão do modelo)
 That didn't work	Isso não funcionou
 That doesn't look like an OpenCode key.	Isso não parece uma chave do OpenCode.
-That's not a forgepilot connection code	Isso não é um código de conexão do forgepilot
+That's not a cl0udly connection code	Isso não é um código de conexão do cl0udly
 The app can't show this kind of file.	O app não consegue mostrar esse tipo de arquivo.
 The app speaks Russian and English: pick it in Settings → Language	O app fala russo e inglês: escolha em Configurações → Idioma
 The archive is too big	O arquivo compactado é grande demais
@@ -1458,7 +1458,7 @@ browsing the web	navegando na web
 by almost	por quase
 can make mistakes. Check important changes.	pode cometer erros. Verifique alterações importantes.
 chat model	modelo de chat
-forgepilot classic	forgepilot classic
+cl0udly classic	cl0udly classic
 code omitted.	código omitido.
 d MMM	d MMM
 didn't accept the sign-in	não aceitou o login
@@ -1522,7 +1522,7 @@ with a pull request.	com um pull request.
 worries not found.	preocupações não encontradas.
 you always talk about your task.	sempre falar da sua tarefa.
 Only when you say "remember…"	Só quando você disser "lembre…"
-Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask forgepilot to "make a Telegram bot integration" and it appears here.	Bots e pontes: um bot do Telegram ou Discord que responde com seu agente, um webhook, qualquer coisa. As conversas aparecem na lista com o histórico. Peça ao forgepilot para "criar uma integração de bot do Telegram" e ela aparece aqui.
+Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask cl0udly to "make a Telegram bot integration" and it appears here.	Bots e pontes: um bot do Telegram ou Discord que responde com seu agente, um webhook, qualquer coisa. As conversas aparecem na lista com o histórico. Peça ao cl0udly para "criar uma integração de bot do Telegram" e ela aparece aqui.
 friend	amigo
 Hi, {name}.	Oi, {name}.
 Hey, {name}.	E aí, {name}.
@@ -1670,13 +1670,13 @@ OpenCode keeps trying by itself. Stop it to send your next message with another 
 GitHub limits how often a network can check. Try again in an hour.	O GitHub limita com que frequência uma rede pode verificar. Tente de novo em uma hora.
 GitHub is having trouble right now. Try again later.	O GitHub está com problemas agora. Tente mais tarde.
 No connection to GitHub. Check the internet and try again.	Sem conexão com o GitHub. Verifique a internet e tente de novo.
-forgepilot on the web	forgepilot na web
+cl0udly on the web	cl0udly na web
 Made by almost	Feito por almost
 Other apps from the same hands	Outros apps das mesmas mãos
 Telegram channel	Canal no Telegram
 News, test builds and the chat	Novidades, builds de teste e o chat
 Support the project	Apoiar o projeto
-Help keep forgepilot going	Ajude o forgepilot a continuar
+Help keep cl0udly going	Ajude o cl0udly a continuar
 Sponsor	Patrocinador
 AIWorldXD on Telegram	AIWorldXD no Telegram
 almost_offi: news and test builds	almost_offi: novidades e builds de teste
@@ -1733,7 +1733,7 @@ Model per chat	Modelo por conversa
 Each chat keeps the model you picked in it	Cada conversa guarda o modelo escolhido nela
 The phone couldn't look up the provider's address. Check the internet, or turn off the VPN or Private DNS for a moment.	O telefone não conseguiu encontrar o endereço do provedor. Verifique a internet ou desligue a VPN ou o DNS privado por um momento.
 No connection to the provider	Sem conexão com o provedor
-OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add forgepilot to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	O servidor do OpenCode limita os modelos grátis embutidos, e esperar nem sempre ajuda. Outro modelo grátis ou seu próprio provedor continua na hora. Uma VPN divide o endereço com outras pessoas, e o limite conta todas. Adicione o forgepilot às exceções da VPN (split tunneling) e os modelos grátis saem do seu próprio endereço com a VPN ligada.
+OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	O servidor do OpenCode limita os modelos grátis embutidos, e esperar nem sempre ajuda. Outro modelo grátis ou seu próprio provedor continua na hora. Uma VPN divide o endereço com outras pessoas, e o limite conta todas. Adicione o cl0udly às exceções da VPN (split tunneling) e os modelos grátis saem do seu próprio endereço com a VPN ligada.
 VPN settings	Configurações da VPN
 The provider cut the reply off midway	O provedor cortou a resposta no meio
 This is on the provider's side. It may have charged for the part it sent, so check your balance there before trying again, or pick another model.	Isso é do lado do provedor. Ele pode ter cobrado pela parte enviada, então confira o saldo lá antes de tentar de novo, ou escolha outro modelo.
@@ -1808,9 +1808,9 @@ Read:	Leu:
 1 hour	1 hora
 2 hours	2 horas
 "Mode" follows the chat's permission mode.	"Modo" segue o modo de permissão do chat.
-Reply to forgepilot…	Responder ao forgepilot…
+Reply to cl0udly…	Responder ao cl0udly…
 Reply to OpenCode…	Responder ao OpenCode…
-A VPN shares its address with other people, and the cap counts all of them. Add forgepilot to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	Uma VPN divide o endereço com outras pessoas, e o limite conta todo mundo junto. Coloque o forgepilot nas exceções da VPN (split tunneling) e os modelos gratuitos saem pelo seu próprio endereço, com a VPN ligada.
+A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	Uma VPN divide o endereço com outras pessoas, e o limite conta todo mundo junto. Coloque o cl0udly nas exceções da VPN (split tunneling) e os modelos gratuitos saem pelo seu próprio endereço, com a VPN ligada.
 Remote control	Controle remoto
 Address, e.g. 192.168.0.5:4096	Endereço, ex.: 192.168.0.5:4096
 Runs:	Executa:
@@ -1831,9 +1831,9 @@ Read	Leu
 Searched	Pesquisou
 Opened	Abriu
 Helper:	Auxiliar:
-forgepilot, winter	forgepilot, inverno
-forgepilot, winter light	forgepilot, inverno claro
-forgepilot, light	forgepilot, claro
+cl0udly, winter	cl0udly, inverno
+cl0udly, winter light	cl0udly, inverno claro
+cl0udly, light	cl0udly, claro
 Reminder	Lembrete
 Notification	Notificação
 Show a notification on the phone right now	Mostra uma notificação no celular agora mesmo
@@ -1856,7 +1856,7 @@ Battery, charging, network, local time and free storage of the phone	Bateria, ca
 404:	404:
 Houston,	Houston,
 You?	E você?
-forgepilot.	forgepilot.
+cl0udly.	cl0udly.
 like 127.0.0.1.	como o 127.0.0.1.
 {name}. Where to?	{name}. Pra onde vamos?
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. Setup downloads about 110 MB once.	O agente roda em um contêiner Linux (Ubuntu via proot) direto no seu dispositivo: sem precisar de computador. A configuração baixa cerca de 110 MB uma vez.
@@ -1934,8 +1934,8 @@ AI model	Modelo de IA
 Thinks longer, talks better	Pensa mais, conversa melhor
 Difficulty	Dificuldade
 Your color	Sua cor
-forgepilot comments on your moves. You can turn it off during the game too.	O forgepilot comenta seus lances. Dá para desligar durante a partida também.
-Play against forgepilot or an AI model	Contra o forgepilot ou um modelo de IA
+cl0udly comments on your moves. You can turn it off during the game too.	O cl0udly comenta seus lances. Dá para desligar durante a partida também.
+Play against cl0udly or an AI model	Contra o cl0udly ou um modelo de IA
 Rally the ball against the cloud	Rebata a bola contra a nuvem
 times petted	carinhos recebidos
 best ping-pong rally	recorde no pingue-pongue
@@ -1959,8 +1959,8 @@ Dictation needs the internet right now	O ditado precisa de internet agora
 Dictation in this language isn't available on this phone	O ditado neste idioma não está disponível neste celular
 Dictation stopped. Try again	O ditado parou. Tente de novo
 No integrations yet	Nenhuma integração ainda
-Ask forgepilot in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	Peça ao forgepilot em um chat para criar uma. Elas ficam em ~/.config/opencode/integrations dentro do ambiente.
-Ask forgepilot in a chat to make one.	Peça ao forgepilot em um chat para criar uma.
+Ask cl0udly in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	Peça ao cl0udly em um chat para criar uma. Elas ficam em ~/.config/opencode/integrations dentro do ambiente.
+Ask cl0udly in a chat to make one.	Peça ao cl0udly em um chat para criar uma.
 Where they live	Onde elas ficam
 Connectors give the agent extra tools: databases, browsers, docs.	Os conectores dão ao agente ferramentas extras: bancos de dados, navegadores, documentação.
 No chat, project or memory has these words.	Nenhum chat, projeto ou memória tem essas palavras.
@@ -1981,7 +1981,7 @@ Side menu and layout	Menu lateral e layout
 Sections, tabs, chat groups, the + menu	Seções, abas, grupos de chats, o menu +
 Snow, frost and the New Year, 1 December to 15 January	Neve, geada e Ano-Novo, de 1º de dezembro a 15 de janeiro
 How the cloud reacts, outfits	Como a nuvem reage, roupinhas
-Your year with forgepilot	Seu ano com o forgepilot
+Your year with cl0udly	Seu ano com o cl0udly
 Days, hours and what you talked about	Dias, horários e sobre o que vocês conversaram
 Winter icons in the app	Ícones de inverno no app
 Snowflakes, fir trees and a jingle bell in place of the usual icons inside the app	Flocos de neve, pinheiros e um sininho no lugar dos ícones de sempre dentro do app
@@ -1992,7 +1992,7 @@ How the cloud reacts, outfits, the mini game	Como a nuvem reage, roupinhas, o mi
 Bots in messengers	Bots em mensageiros
 Hard	Difícil
 Get started	Começar
-Hi, I'm forgepilot	Oi, eu sou o forgepilot
+Hi, I'm cl0udly	Oi, eu sou o cl0udly
 An agent that writes and runs code, right on this phone.	Um agente que escreve e roda código aqui mesmo, neste celular.
 An agent that writes and runs code, right on this computer.	Um agente que escreve e roda código aqui mesmo, neste computador.
 Code, files and a terminal	Código, arquivos e um terminal
@@ -2081,7 +2081,7 @@ Add models by their ID, as the provider names them. Separate several with commas
 e.g. gpt-4.1-mini	ex.: gpt-4.1-mini
 Use custom instructions	Usar instruções personalizadas
 Sent to the model with every message, in every chat	Enviadas ao modelo com cada mensagem, em todos os chats
-Instead of forgepilot's character	No lugar do jeito do forgepilot
+Instead of cl0udly's character	No lugar do jeito do cl0udly
 Only your set goes to the model, without the cloud's own personality	Só o seu conjunto vai para o modelo, sem a personalidade da nuvem
 You decide what goes here and you are responsible for it. The model and its provider still decide what they answer.	Você decide o que vai aqui e é responsável por isso. O modelo e o provedor ainda decidem o que respondem.
 Sets	Conjuntos
@@ -2092,7 +2092,7 @@ Use no set	Nenhum conjunto
 Delete this set?	Excluir este conjunto?
 Its text is gone for good.	O texto dele some para sempre.
 Added to the model menu	Adicionado ao menu de modelos
-forgepilot takes	O forgepilot ocupa
+cl0udly takes	O cl0udly ocupa
 Freed	Liberado
 Not now	Agora não
 Most of it can go without touching your chats, projects or settings:	A maior parte pode sair sem mexer nos seus chats, projetos ou configurações:
@@ -2107,7 +2107,7 @@ Add from file	Adicionar de arquivo
 Copy set	Copiar conjunto
 Share as .md	Compartilhar como .md
 Import .md or .txt	Importar .md ou .txt
-Support forgepilot	Apoiar o forgepilot
+Support cl0udly	Apoiar o cl0udly
 GitHub Sponsors, monthly or once	GitHub Sponsors, mensal ou uma vez
 Buy me a coffee	Me pague um café
 Ko-fi, card or PayPal	Ko-fi, cartão ou PayPal

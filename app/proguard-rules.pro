@@ -1,4 +1,4 @@
--keepclassmembers class com.prebot.forgepilot.** { *; }
+-keepclassmembers class app.ocmobile.** { *; }
 -dontwarn okhttp3.internal.platform.**
 -dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**

@@ -2,7 +2,7 @@
 5 hours	5 jam
 7 days	7 hari
 About	Tentang
-About forgepilot	Tentang forgepilot
+About cl0udly	Tentang cl0udly
 Access	Akses
 Account	Akun
 Achievement unlocked:	Pencapaian terbuka:
@@ -211,7 +211,7 @@ Interrupted	Terputus
 Interrupted: 	Terputus: 
 I promise I'm not a ghost.	Saya berjanji, saya bukan hantu.
 I see dead code.	Saya melihat kode mati.
-It's a-me, forgepilot.	Ini saya, forgepilot.
+It's a-me, cl0udly.	Ini saya, cl0udly.
 It's dangerous to code alone.	Berbahaya membuat kode sendirian.
 It's just a refactor.	Ini hanya refactor.
 It's not a bug, it's a weather event.	Ini bukan bug, ini peristiwa cuaca.
@@ -284,7 +284,7 @@ Narrow	Sempit
 Neutral grey, like the desktop app on this PC	Abu-abu netral, seperti aplikasi desktop di PC ini
 New	Baru
 New chat	Chat baru
-New games with the cloud in Settings → forgepilot	Game baru dengan cloud di Pengaturan → forgepilot
+New games with the cloud in Settings → cl0udly	Game baru dengan cloud di Pengaturan → cl0udly
 New line	Baris baru
 New task	Tugas baru
 Next	Berikutnya
@@ -333,7 +333,7 @@ Open in default browser	Buka di browser default
 Open links in built-in browser	Buka tautan di browser bawaan
 Open links in the built-in browser	Buka tautan di browser bawaan
 Opens Changes when a session edits files.	Membuka Perubahan saat sesi mengedit berkas.
-Opens forgepilot when you log in.	Membuka forgepilot saat Anda masuk.
+Opens cl0udly when you log in.	Membuka cl0udly saat Anda masuk.
 Open the folder	Buka folder
 Outfit	Pakaian
 Outfits	Pakaian
@@ -481,7 +481,7 @@ Text size	Ukuran teks
 That's nice.	Itu bagus.
 That tickles!	Itu geli!
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. 	Agen berjalan dalam kontainer Linux (Ubuntu via proot) langsung di perangkat Anda, tanpa memerlukan komputer. 
-The assistant is forgepilot	Asistennya adalah forgepilot
+The assistant is cl0udly	Asistennya adalah cl0udly
 The cloud is fine.	Cloud baik-baik saja.
 The cloud is just someone else's phone.	Cloud hanyalah ponsel milik orang lain.
 The floor is lava.	Lantainya lava.
@@ -542,8 +542,8 @@ What are we building today?	Apa yang akan kita bangun hari ini?
 What are we making?	Apa yang akan kita buat?
 What it remembers	Apa yang diingatnya
 What shall we write today?	Apa yang akan kita tulis hari ini?
-What should forgepilot call you?	Bagaimana forgepilot harus memanggil Anda?
-What should forgepilot know about you?	Apa yang perlu forgepilot ketahui tentang Anda?
+What should cl0udly call you?	Bagaimana cl0udly harus memanggil Anda?
+What should cl0udly know about you?	Apa yang perlu cl0udly ketahui tentang Anda?
 What's new	Apa yang baru
 What's the case?	Ada masalah apa?
 What's the plan?	Apa rencananya?
@@ -569,7 +569,7 @@ Writing	Menulis
 Yes, delete all notes	Ya, hapus semua catatan
 You	Anda
 You came to visit!	Anda datang berkunjung!
-Your forgepilot	forgepilot Anda
+Your cl0udly	cl0udly Anda
 your computer	komputer Anda
 You're up to date	Anda sudah menggunakan versi terbaru
 Your name	Nama Anda
@@ -602,7 +602,7 @@ Go back to the previous version	Kembali ke versi sebelumnya
 Go back	Kembali
 No previous version yet	Belum ada versi sebelumnya
 the models did not load	model tidak dimuat
-the forgepilot plugin did not load	plugin forgepilot tidak dimuat
+the cl0udly plugin did not load	plugin cl0udly tidak dimuat
 no opencode binary in the archive	tidak ada binary opencode dalam arsip
 it did not start	tidak dapat dimulai
 Remember this?	Ingat ini?
@@ -743,15 +743,15 @@ Theme copied	Tema disalin
 Paste	Tempel
 Reflect	Refleksi
 No chats in this time yet. Come back after a few.	Belum ada chat dalam jangka waktu ini. Kembali lagi setelah ada beberapa chat.
-Your time with forgepilot	Waktu Anda dengan forgepilot
+Your time with cl0udly	Waktu Anda dengan cl0udly
 Most active day	Hari paling aktif
 Peak hour	Jam puncak
-Days with forgepilot	Hari dengan forgepilot
+Days with cl0udly	Hari dengan cl0udly
 Longest streak	Rentetan terpanjang
 Chats per day	Chat per hari
 What about	Tentang apa
 Folders	Folder
-forgepilot can put this into words: it starts a chat with these numbers and your chat names.	forgepilot dapat mengungkapkan ini dalam kata-kata: chat dimulai dengan angka-angka ini dan nama chat Anda.
+cl0udly can put this into words: it starts a chat with these numbers and your chat names.	cl0udly dapat mengungkapkan ini dalam kata-kata: chat dimulai dengan angka-angka ini dan nama chat Anda.
 Write my summary	Tulis ringkasan saya
 Starting…	Memulai…
 Couldn't start the chat	Tidak dapat memulai chat
@@ -849,8 +849,8 @@ Split replies into sections	Bagi balasan menjadi bagian-bagian
 Drawing a chart…	Menggambar grafik…
 Drawing a picture…	Menggambar gambar…
 Something else	Hal lain
-forgepilot has a new look	forgepilot memiliki tampilan baru
-forgepilot is updated	forgepilot diperbarui
+cl0udly has a new look	cl0udly memiliki tampilan baru
+cl0udly is updated	cl0udly diperbarui
 Calm paper colors, bigger menus, smoother chat. Made in the almost style.	Warna kertas yang tenang, menu lebih besar, chat lebih lancar. Dibuat dalam gaya almost.
 Here is what changed in this version.	Berikut perubahan dalam versi ini.
 Got it	Mengerti
@@ -1018,7 +1018,7 @@ Files that OpenCode creates in your sessions will show up here.	File yang dibuat
 Find and fix a bug in my project	Temukan dan perbaiki bug dalam proyek saya
 Find it in the OpenCode console under API Keys. It starts with “oc_sk_”.	Temukan di konsol OpenCode di bawah API Keys. Kunci itu diawali dengan “oc_sk_”.
 Finish in your browser	Selesaikan di browser Anda
-First rule of forgepilot:	Aturan pertama forgepilot:
+First rule of cl0udly:	Aturan pertama cl0udly:
 Fit more on the screen	Tampilkan lebih banyak di layar
 Fixed: the "OK" error and the used-up free limit with GitHub Copilot, broken replies from GPT-OSS	Diperbaiki: error "OK" dan batas gratis yang habis dengan GitHub Copilot, balasan rusak dari GPT-OSS
 Folder name	Nama folder
@@ -1212,7 +1212,7 @@ Pictures/OpenCode	Pictures/OpenCode
 Pinned on top	Disematkan di atas
 Plan mode	Mode rencana
 Plan my week from a messy list	Rencanakan minggu saya dari daftar yang berantakan
-Play with forgepilot while you wait ›	Bermain dengan forgepilot sambil Anda menunggu ›
+Play with cl0udly while you wait ›	Bermain dengan cl0udly sambil Anda menunggu ›
 Pollinations no longer works without a key. Pick another model.	Pollinations tidak lagi berfungsi tanpa kunci. Pilih model lain.
 Português (Brasil)	Português (Brasil)
 Progress on lock screen	Kemajuan di layar kunci
@@ -1330,7 +1330,7 @@ Tell it something	Katakan sesuatu kepadanya
 Temperature 0–2 (empty: the model's default)	Temperature 0–2 (kosong: default model)
 That didn't work	Itu tidak berhasil
 That doesn't look like an OpenCode key.	Itu tidak terlihat seperti kunci OpenCode.
-That's not a forgepilot connection code	Itu bukan kode koneksi forgepilot
+That's not a cl0udly connection code	Itu bukan kode koneksi cl0udly
 The app can't show this kind of file.	Aplikasi tidak dapat menampilkan jenis file ini.
 The app speaks Russian and English: pick it in Settings → Language	Aplikasi mendukung bahasa Rusia dan Inggris: pilih di Pengaturan → Bahasa
 The archive is too big	Arsipnya terlalu besar
@@ -1458,7 +1458,7 @@ browsing the web	menjelajahi web
 by almost	hampir
 can make mistakes. Check important changes.	dapat membuat kesalahan. Periksa perubahan penting.
 chat model	model chat
-forgepilot classic	forgepilot classic
+cl0udly classic	cl0udly classic
 code omitted.	kode dihilangkan.
 d MMM	d MMM
 didn't accept the sign-in	tidak menerima masuk
@@ -1522,7 +1522,7 @@ with a pull request.	dengan pull request.
 worries not found.	kekhawatiran tidak ditemukan.
 you always talk about your task.	Anda selalu membicarakan tugas Anda.
 Only when you say "remember…"	Hanya saat Anda mengatakan "remember…"
-Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask forgepilot to "make a Telegram bot integration" and it appears here.	Bot dan bridge: bot Telegram atau Discord yang menjawab dengan agent Anda, webhook, apa pun. Chat mereka muncul di daftar chat beserta riwayatnya. Minta forgepilot untuk "buat integrasi bot Telegram" dan itu akan muncul di sini.
+Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask cl0udly to "make a Telegram bot integration" and it appears here.	Bot dan bridge: bot Telegram atau Discord yang menjawab dengan agent Anda, webhook, apa pun. Chat mereka muncul di daftar chat beserta riwayatnya. Minta cl0udly untuk "buat integrasi bot Telegram" dan itu akan muncul di sini.
 friend	teman
 Hi, {name}.	Hai, {name}.
 Hey, {name}.	Hei, {name}.
@@ -1670,13 +1670,13 @@ OpenCode keeps trying by itself. Stop it to send your next message with another 
 GitHub limits how often a network can check. Try again in an hour.	GitHub membatasi seberapa sering jaringan dapat memeriksa. Coba lagi dalam satu jam.
 GitHub is having trouble right now. Try again later.	GitHub sedang mengalami masalah saat ini. Coba lagi nanti.
 No connection to GitHub. Check the internet and try again.	Tidak ada koneksi ke GitHub. Periksa internet Anda dan coba lagi.
-forgepilot on the web	forgepilot di web
+cl0udly on the web	cl0udly di web
 Made by almost	Dibuat oleh almost
 Other apps from the same hands	Aplikasi lain dari pembuat yang sama
 Telegram channel	Saluran Telegram
 News, test builds and the chat	Berita, build pengujian, dan chat
 Support the project	Dukung proyek
-Help keep forgepilot going	Bantu agar forgepilot terus berjalan
+Help keep cl0udly going	Bantu agar cl0udly terus berjalan
 Sponsor	Sponsor
 AIWorldXD on Telegram	AIWorldXD di Telegram
 almost_offi: news and test builds	almost_offi: berita dan build pengujian
@@ -1733,7 +1733,7 @@ Model per chat	Model per chat
 Each chat keeps the model you picked in it	Setiap chat menyimpan model yang Anda pilih di dalamnya
 The phone couldn't look up the provider's address. Check the internet, or turn off the VPN or Private DNS for a moment.	Ponsel tidak dapat menemukan alamat penyedia. Periksa internet Anda, atau matikan VPN atau DNS Privat untuk sementara.
 No connection to the provider	Tidak ada koneksi ke penyedia
-OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add forgepilot to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	Server OpenCode membatasi model gratis bawaan, dan menunggu tidak selalu membantu. Model gratis lain atau penyedia Anda sendiri akan langsung berlanjut. VPN berbagi alamatnya dengan orang lain, dan batas tersebut menghitung semuanya. Tambahkan forgepilot ke pengecualian VPN Anda (split tunneling) dan model gratis akan keluar dari alamat Anda sendiri selagi VPN tetap aktif.
+OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away. A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	Server OpenCode membatasi model gratis bawaan, dan menunggu tidak selalu membantu. Model gratis lain atau penyedia Anda sendiri akan langsung berlanjut. VPN berbagi alamatnya dengan orang lain, dan batas tersebut menghitung semuanya. Tambahkan cl0udly ke pengecualian VPN Anda (split tunneling) dan model gratis akan keluar dari alamat Anda sendiri selagi VPN tetap aktif.
 VPN settings	Pengaturan VPN
 The provider cut the reply off midway	Penyedia memotong balasan di tengah jalan
 This is on the provider's side. It may have charged for the part it sent, so check your balance there before trying again, or pick another model.	Ini terjadi di sisi penyedia. Penyedia mungkin telah membebankan biaya untuk bagian yang telah dikirim, jadi periksa saldo Anda di sana sebelum mencoba lagi, atau pilih model lain.
@@ -1808,9 +1808,9 @@ Read:	Dibaca:
 1 hour	1 jam
 2 hours	2 jam
 "Mode" follows the chat's permission mode.	"Mode" mengikuti mode izin chat.
-Reply to forgepilot…	Balas ke forgepilot…
+Reply to cl0udly…	Balas ke cl0udly…
 Reply to OpenCode…	Balas ke OpenCode…
-A VPN shares its address with other people, and the cap counts all of them. Add forgepilot to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	VPN berbagi alamatnya dengan orang lain, dan batas tersebut menghitung semuanya. Tambahkan forgepilot ke pengecualian VPN Anda (split tunneling) dan model gratis akan keluar dari alamat Anda sendiri selagi VPN tetap aktif.
+A VPN shares its address with other people, and the cap counts all of them. Add cl0udly to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.	VPN berbagi alamatnya dengan orang lain, dan batas tersebut menghitung semuanya. Tambahkan cl0udly ke pengecualian VPN Anda (split tunneling) dan model gratis akan keluar dari alamat Anda sendiri selagi VPN tetap aktif.
 Remote control	Kontrol jarak jauh
 Address, e.g. 192.168.0.5:4096	Alamat, misalnya 192.168.0.5:4096
 Runs:	Berjalan:
@@ -1831,9 +1831,9 @@ Read	Dibaca
 Searched	Dicari
 Opened	Dibuka
 Helper:	Asisten:
-forgepilot, winter	forgepilot, musim dingin
-forgepilot, winter light	forgepilot, musim dingin terang
-forgepilot, light	forgepilot, terang
+cl0udly, winter	cl0udly, musim dingin
+cl0udly, winter light	cl0udly, musim dingin terang
+cl0udly, light	cl0udly, terang
 Reminder	Pengingat
 Notification	Notifikasi
 Show a notification on the phone right now	Tampilkan notifikasi di ponsel sekarang juga
@@ -1856,7 +1856,7 @@ Battery, charging, network, local time and free storage of the phone	Baterai, pe
 404:	404:
 Houston,	Houston,
 You?	Anda?
-forgepilot.	forgepilot.
+cl0udly.	cl0udly.
 like 127.0.0.1.	seperti 127.0.0.1.
 {name}. Where to?	{name}. Ke mana?
 The agent runs in a Linux container (Ubuntu via proot) right on your device, no computer needed. Setup downloads about 110 MB once.	Agen berjalan dalam kontainer Linux (Ubuntu via proot) langsung di perangkat Anda, tidak perlu komputer. Penyiapan mengunduh sekitar 110 MB satu kali.
@@ -1934,8 +1934,8 @@ AI model	Model AI
 Thinks longer, talks better	Berpikir lebih lama, berbicara lebih baik
 Difficulty	Kesulitan
 Your color	Warna Anda
-forgepilot comments on your moves. You can turn it off during the game too.	forgepilot mengomentari langkah Anda. Anda juga dapat mematikannya selama permainan.
-Play against forgepilot or an AI model	Bermain melawan forgepilot atau model AI
+cl0udly comments on your moves. You can turn it off during the game too.	cl0udly mengomentari langkah Anda. Anda juga dapat mematikannya selama permainan.
+Play against cl0udly or an AI model	Bermain melawan cl0udly atau model AI
 Rally the ball against the cloud	Pukul bola melawan awan
 times petted	kali dielus
 best ping-pong rally	reli pingpong terbaik
@@ -1959,8 +1959,8 @@ Dictation needs the internet right now	Dikte memerlukan internet saat ini
 Dictation in this language isn't available on this phone	Dikte dalam bahasa ini tidak tersedia di ponsel ini
 Dictation stopped. Try again	Dikte berhenti. Coba lagi
 No integrations yet	Belum ada integrasi
-Ask forgepilot in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	Minta forgepilot dalam chat untuk membuat satu. Integrasi berada di ~/.config/opencode/integrations di dalam lingkungan.
-Ask forgepilot in a chat to make one.	Minta forgepilot dalam chat untuk membuat satu.
+Ask cl0udly in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.	Minta cl0udly dalam chat untuk membuat satu. Integrasi berada di ~/.config/opencode/integrations di dalam lingkungan.
+Ask cl0udly in a chat to make one.	Minta cl0udly dalam chat untuk membuat satu.
 Where they live	Di mana mereka berada
 Connectors give the agent extra tools: databases, browsers, docs.	Konektor memberikan alat tambahan kepada agen: basis data, browser, dokumen.
 No chat, project or memory has these words.	Tidak ada chat, proyek, atau memori yang mengandung kata-kata ini.
@@ -1981,7 +1981,7 @@ Side menu and layout	Menu samping dan tata letak
 Sections, tabs, chat groups, the + menu	Bagian, tab, grup chat, menu +
 Snow, frost and the New Year, 1 December to 15 January	Salju, embun beku, dan Tahun Baru, 1 Desember hingga 15 Januari
 How the cloud reacts, outfits	Reaksi awan, pakaian
-Your year with forgepilot	Tahun Anda bersama forgepilot
+Your year with cl0udly	Tahun Anda bersama cl0udly
 Days, hours and what you talked about	Hari, jam, dan hal yang Anda bicarakan
 Winter icons in the app	Ikon musim dingin dalam aplikasi
 Snowflakes, fir trees and a jingle bell in place of the usual icons inside the app	Kepingan salju, pohon cemara, dan lonceng kecil sebagai pengganti ikon biasa di dalam aplikasi
@@ -1992,7 +1992,7 @@ How the cloud reacts, outfits, the mini game	Reaksi awan, pakaian, permainan min
 Bots in messengers	Bot dalam aplikasi pesan
 Hard	Sulit
 Get started	Mulai
-Hi, I'm forgepilot	Halo, saya forgepilot
+Hi, I'm cl0udly	Halo, saya cl0udly
 An agent that writes and runs code, right on this phone.	Agen yang menulis dan menjalankan kode, langsung di ponsel ini.
 An agent that writes and runs code, right on this computer.	Agen yang menulis dan menjalankan kode, langsung di komputer ini.
 Code, files and a terminal	Kode, file, dan terminal
@@ -2081,7 +2081,7 @@ Add models by their ID, as the provider names them. Separate several with commas
 e.g. gpt-4.1-mini	mis. gpt-4.1-mini
 Use custom instructions	Gunakan instruksi khusus
 Sent to the model with every message, in every chat	Dikirim ke model bersama setiap pesan, di semua obrolan
-Instead of forgepilot's character	Sebagai pengganti karakter forgepilot
+Instead of cl0udly's character	Sebagai pengganti karakter cl0udly
 Only your set goes to the model, without the cloud's own personality	Hanya set Anda yang dikirim ke model, tanpa kepribadian awan
 You decide what goes here and you are responsible for it. The model and its provider still decide what they answer.	Anda yang menentukan isi di sini dan bertanggung jawab atasnya. Model dan penyedianya tetap menentukan jawabannya.
 Sets	Set
@@ -2092,7 +2092,7 @@ Use no set	Tanpa set
 Delete this set?	Hapus set ini?
 Its text is gone for good.	Teksnya akan hilang selamanya.
 Added to the model menu	Ditambahkan ke menu model
-forgepilot takes	forgepilot memakai
+cl0udly takes	cl0udly memakai
 Freed	Dikosongkan
 Not now	Nanti saja
 Most of it can go without touching your chats, projects or settings:	Sebagian besar bisa dihapus tanpa menyentuh obrolan, proyek, atau pengaturan Anda:
@@ -2107,7 +2107,7 @@ Add from file	Tambah dari file
 Copy set	Salin set
 Share as .md	Bagikan sebagai .md
 Import .md or .txt	Impor .md atau .txt
-Support forgepilot	Dukung forgepilot
+Support cl0udly	Dukung cl0udly
 GitHub Sponsors, monthly or once	GitHub Sponsors, bulanan atau sekali
 Buy me a coffee	Traktir saya kopi
 Ko-fi, card or PayPal	Ko-fi, kartu atau PayPal

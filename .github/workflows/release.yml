@@ -30,18 +30,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # Signing key from a secret: without the same key the update will not install over the existing app.
+      # Use the configured release key when present; otherwise use the debug key for downloadable builds.
       - name: Signing key
         env:
           KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
-            mkdir -p ~/.android
-            echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
-            echo "Using the repository signing key."
-          else
-            echo "SIGNING_KEYSTORE_B64 is not configured; Gradle will use/generate the standard debug key."
-          fi
+          mkdir -p ~/.android
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore; fi
 
       - name: Build
         run: |
@@ -61,7 +56,7 @@ jobs:
           V7="forgepilot-mobile-$TAG-armv7.apk"
           cp armv7.apk "$V7" && zip -q "$V7.zip" "$V7"
           NOTES="docs/releases/$TAG.md"
-          [ -f "$NOTES" ] || echo "forgepilot $TAG" > "$NOTES"
+          [ -f "$NOTES" ] || echo "cl0udly $TAG" > "$NOTES"
           # betas go out as full releases, visible as the latest one (not marked pre-release)
           PRE=""
           NAME="${TAG/-beta-/ beta-}"

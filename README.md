@@ -1,35 +1,35 @@
 <p align="center">
-  <img src="docs/readme/banner.webp" width="100%" alt="forgepilot, OpenCode on your phone and computer">
+  <img src="docs/readme/banner.webp" width="100%" alt="cl0udly, OpenCode on your phone and computer">
 </p>
 
 <p align="center">
-  <a href="https://github.com/britsync07-prog/ForgePilot/releases/latest"><img src="https://img.shields.io/github/v/release/britsync07-prog/ForgePilot?include_prereleases&style=flat-square&label=release&labelColor=141413&color=4a7dfb" alt="Latest release"></a>
-  <a href="https://github.com/britsync07-prog/ForgePilot/releases"><img src="https://img.shields.io/github/downloads/britsync07-prog/ForgePilot/total?style=flat-square&label=downloads&labelColor=141413&color=3fb98b" alt="Downloads"></a>
-  <a href="https://github.com/britsync07-prog/ForgePilot/stargazers"><img src="https://img.shields.io/github/stars/britsync07-prog/ForgePilot?style=flat-square&label=stars&labelColor=141413&color=e0a33a" alt="Stars"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/mistqkw/cl0udly-mobile?include_prereleases&style=flat-square&label=release&labelColor=141413&color=4a7dfb" alt="Latest release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/mistqkw/cl0udly-mobile/total?style=flat-square&label=downloads&labelColor=141413&color=3fb98b" alt="Downloads"></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/mistqkw/cl0udly-mobile?style=flat-square&label=stars&labelColor=141413&color=e0a33a" alt="Stars"></a>
   <img src="https://img.shields.io/badge/Android-8%2B-F0EEE6?style=flat-square&labelColor=141413" alt="Android 8+">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/britsync07-prog/ForgePilot?style=flat-square&labelColor=141413&color=F0EEE6" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/mistqkw/cl0udly-mobile?style=flat-square&labelColor=141413&color=F0EEE6" alt="MIT license"></a>
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><b>Download</b></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/britsync07-prog/ForgePilot/releases/latest"><b>Download</b></a>
+  <a href="https://almost-apps.vercel.app/en/download/cl0udly"><b>Website</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="https://almost-apps.vercel.app/en"><b>almost</b></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/britsync07-prog/ForgePilot"><b>Computer version</b></a>
+  <a href="https://github.com/mistqkw/cl0udly-desktop"><b>Computer version</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="../../issues/new"><b>Report a bug</b></a>
 </p>
 
-forgepilot runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.04 in proot (no root), starts `opencode serve` on the phone and gives it an app built for a touch screen. The agent writes and runs code, builds sites you can open right away, answers with charts and pictures, and can act on the phone itself. You don't need a computer, but you can connect to OpenCode on one too.
+cl0udly runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.04 in proot (no root), starts `opencode serve` on the phone and gives it an app built for a touch screen. The agent writes and runs code, builds sites you can open right away, answers with charts and pictures, and can act on the phone itself. You don't need a computer, but you can connect to OpenCode on one too.
 
 <p align="center">
-  <a href="https://almost-apps.vercel.app/video/forgepilot-film.mp4">
-    <img src="docs/readme/film.webp" width="100%" alt="The forgepilot film: a sketch comes to life, then the app's features over a painted sky">
+  <a href="https://almost-apps.vercel.app/video/cl0udly-film.mp4">
+    <img src="docs/readme/film.webp" width="100%" alt="The cl0udly film: a sketch comes to life, then the app's features over a painted sky">
   </a>
   <br>
-  <sub><a href="https://almost-apps.vercel.app/video/forgepilot-film.mp4">Watch the film with sound</a></sub>
+  <sub><a href="https://almost-apps.vercel.app/video/cl0udly-film.mp4">Watch the film with sound</a></sub>
 </p>
 
 <p align="center">
@@ -46,13 +46,13 @@ forgepilot runs a full OpenCode server on your Android phone. It unpacks Ubuntu 
 
 ## Download
 
-ForgePilot is maintained in this repository and is based on the cl0udly-mobile codebase.
+The project's site: [almost-apps.vercel.app/en/download/cl0udly](https://almost-apps.vercel.app/en/download/cl0udly). cl0udly is made by [almost](https://almost-apps.vercel.app/en), a small family of apps.
 
 | Where | What you get | File |
 |---|---|---|
-| Android 8+, arm64 | The full app with its own OpenCode server on the phone | `forgepilot-mobile-<version>.apk` |
-| Android, 32-bit (armv7) | Connects to OpenCode on a computer, no server on the phone | `forgepilot-mobile-<version>-armv7.apk.zip` |
-| Windows, macOS, Linux | [forgepilot desktop](https://github.com/britsync07-prog/ForgePilot/releases), the same app for the computer | `.msi`, `.dmg`, `.tar.gz` |
+| Android 8+, arm64 | The full app with its own OpenCode server on the phone | `cl0udly-mobile-<version>.apk` |
+| Android, 32-bit (armv7) | Connects to OpenCode on a computer, no server on the phone | `cl0udly-mobile-<version>-armv7.apk.zip` |
+| Windows, macOS, Linux | [cl0udly desktop](https://github.com/mistqkw/cl0udly-desktop/releases), the same app for the computer | `.msi`, `.dmg`, `.tar.gz` |
 
 1. Download the APK from [Releases](../../releases/latest) and install it. Android asks to allow installs from this source.
 2. On first launch the app downloads Ubuntu Base and OpenCode, so it needs internet and some free space.
@@ -121,6 +121,6 @@ This is a beta and there are bugs. It's mostly tested on a Pixel; reports from o
 
 The app's own code is MIT (see `LICENSE`).
 
-forgepilot is an unofficial client and is not affiliated with the OpenCode developers. "OpenCode" is the name of their project (MIT). The app includes proot and libtalloc from Termux (GPL-2.0 / LGPL-3.0), whose sources are in the Termux project, and downloads Ubuntu Base 24.04 and OpenCode on first launch; those keep their own licenses. Provider icons come from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT); the logos belong to their owners. Fonts: Inter, Source Serif 4, Red Hat Display and JetBrains Mono, all SIL OFL 1.1.
+cl0udly is an unofficial client and is not affiliated with the OpenCode developers. "OpenCode" is the name of their project (MIT). The app includes proot and libtalloc from Termux (GPL-2.0 / LGPL-3.0), whose sources are in the Termux project, and downloads Ubuntu Base 24.04 and OpenCode on first launch; those keep their own licenses. Provider icons come from [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT); the logos belong to their owners. Fonts: Inter, Source Serif 4, Red Hat Display and JetBrains Mono, all SIL OFL 1.1.
 
 <p align="center"><sub>made by <a href="https://almost-apps.vercel.app/en">almost</a></sub></p>

@@ -151,7 +151,7 @@ Petted (\d+) times?, best rally (\d+)	Dielus $1 kali?, reli terbaik $2
 Project notes, (\d+)	Catatan proyek, $1
 Add a fact to (.+)	Tambahkan fakta ke “$1”
 YOU, (.+)	ANDA, $1
-(forgepilot|OpenCode) can make mistakes\. Check important changes\.	$1 dapat membuat kesalahan. Periksa perubahan penting.
+(cl0udly|OpenCode) can make mistakes\. Check important changes\.	$1 dapat membuat kesalahan. Periksa perubahan penting.
 Patch, (\d+) files	Patch, file: $1
 Profile (.+) is on	Profil $1 diaktifkan
 Running, OpenCode (\S+)	Sedang berjalan, OpenCode $1

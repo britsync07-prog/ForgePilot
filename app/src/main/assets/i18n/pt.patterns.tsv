@@ -154,7 +154,7 @@ Petted (\d+) times?, best rally (\d+)	Carinhos: $1, melhor rally: $2
 Project notes, (\d+)	Notas do projeto, $1
 Add a fact to (.+)	Novo fato em “$1”
 YOU, (.+)	VOCÊ, $1
-(forgepilot|OpenCode) can make mistakes\. Check important changes\.	O $1 pode errar. Confira as alterações importantes.
+(cl0udly|OpenCode) can make mistakes\. Check important changes\.	O $1 pode errar. Confira as alterações importantes.
 Patch, (\d+) files	Patch, $1 arquivos
 Profile (.+) is on	Perfil $1 ativado
 Running, OpenCode (\S+)	Rodando, OpenCode $1
