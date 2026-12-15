@@ -189,8 +189,8 @@ fun ComposerHost(
     // in Messenger/Hairline/Cards/Notebook the send button is colored too; in ChatGPT/Kimi it's white, like the originals
     val readyCol = if (Oc.look.compact) null else sendCol
     var focused by remember { mutableStateOf(false) }
-    // ForgePilot: a hairline that darkens a little while you type, no glow
-    // ForgePilot: the keyboard going away (back, swipe) ends typing, so a short draft folds back into one line
+    // forgepilot: a hairline that darkens a little while you type, no glow
+    // forgepilot: the keyboard going away (back, swipe) ends typing, so a short draft folds back into one line
     if (look == "cloud") {
         val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
         val imeUp = com.prebot.forgepilot.ui.theme.rememberImeUp()
@@ -208,7 +208,7 @@ fun ComposerHost(
     val fieldFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val cloudEdge by animateColorAsState(if (focused && almost) c.text else c.textDim.copy(alpha = 0.6f), tween(Mo.SMALL, easing = Mo.Out), label = "edge")
 
-    // ForgePilot: one line while idle, Claude's card while typing. One progress drives the layout inside and the
+    // forgepilot: one line while idle, Claude's card while typing. One progress drives the layout inside and the
     // corners outside (a half circle of the 62dp line easing to the card's 24dp)
     val cloudFill = androidx.compose.ui.graphics.lerp(c.surface, c.surfaceHigh, 0.5f)
     // it opens with the keyboard, as Claude's does: a tap first only focuses, the card grows as the keyboard
@@ -229,11 +229,11 @@ fun ComposerHost(
 
     Column(modifier) {
     SlashMenu(state, nav)
-    // skills and commands in the text in the accent color (dim blue in ForgePilot)
+    // skills and commands in the text in the accent color (dim blue in forgepilot)
     val known by Graph.catalog.commands.collectAsState()
     val names = remember(known) { known.map { it.name }.toSet() }
     val skillColors = remember(names, c.accent) { SkillHighlight(names, c.accent) }
-    // ForgePilot's input is Claude's to the pixel: laid out at the phone's own density and font size, not scaled by
+    // forgepilot's input is Claude's to the pixel: laid out at the phone's own density and font size, not scaled by
     // the app's Display size and Text size (those made it a tenth larger than Claude's next to it)
     val screen = LocalContext.current.resources.displayMetrics
     val config = androidx.compose.ui.platform.LocalConfiguration.current
@@ -259,7 +259,7 @@ fun ComposerHost(
             // winter: frost runs round the edge while the agent works
             .frostEdge(busy && !dashed && !Oc.terminal, if (look == "cloud") (if (open) 24.dp else 31.dp) else if (compact) (if (look.kimiLike) 34.dp else 28.dp) else 30.dp),
     ) {
-        // the ForgePilot input does not animate its size (typing would lag), so the strip does: on send it folds
+        // the forgepilot input does not animate its size (typing would lag), so the strip does: on send it folds
         // away instead of snapping, and the chat behind does not jump by its height
         Box(Modifier.fillMaxWidth().then(if (look == "cloud") Modifier.animateContentSize(tween(Mo.SMALL, easing = Mo.Out)) else Modifier)) {
             if (state.attachments.isNotEmpty()) {
@@ -643,7 +643,7 @@ private fun AddSheet(
                     PickRow(if (t) "Attach file" else "Files", onFiles, icon = Ic.FileUp, trailing = if (t) "@" else null)
                     if (!t) Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().height(1.dp).background(c.border))
                     PickRow(if (t) "Switch permission" else "Permission", { page = "perm" }, icon = Ic.Shield, trailing = permLabel[prefs.permissionMode], chevron = !t)
-                    PickRow(if (t) "Switch agent" else "Agent", { page = "agent" }, icon = Ic.Bot, trailing = if (t) "tab · " + prefs.agent else prefs.agent.replaceFirstChar { it.uppercase() }, chevron = !t)
+                    PickRow(if (t) "Switch agent" else "Agent", { page = "agent" }, icon = Ic.Bot, trailing = if (t) "tab, " + prefs.agent else prefs.agent.replaceFirstChar { it.uppercase() }, chevron = !t)
                     PickRow(if (t) "Toggle plan mode" else "Plan mode", { prefs.agent = if (prefs.agent == "plan") "build" else "plan" }, icon = Ic.ListCheck, selected = !t && prefs.agent == "plan", trailing = if (t) (if (prefs.agent == "plan") "on" else "off") else null)
                     if (!t) Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().height(1.dp).background(c.border))
                     PickRow(if (t) "Connectors (MCP)" else "Connectors", { onDismiss(); nav.push(Route.Connectors) }, icon = Ic.Puzzle, chevron = !t)
@@ -674,6 +674,9 @@ fun ModelSheet(start: String = "main", onTeam: (() -> Unit)? = null, onDismiss: 
     val c = Oc.c
     val prefs = Graph.prefs
     val providers by Graph.catalog.providers.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(Unit) { Graph.catalog.askWhileEmpty() }
+    // opened with nothing in it: ask the server once more instead of saying there are no providers
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (Graph.catalog.providers.value.none { it.models.isNotEmpty() }) runCatching { Graph.catalog.refresh() } }
     var page by remember { mutableStateOf(start) }
     var query by remember { mutableStateOf("") }
     val current = Graph.catalog.model(prefs.providerId, prefs.modelId)
@@ -708,6 +711,7 @@ fun ModelSheet(start: String = "main", onTeam: (() -> Unit)? = null, onDismiss: 
             }
             providers.filter { !prefs.providerHidden(it.id) || it.id == prefs.providerId }.forEach { p ->
                 val ms = p.models.values.filter { query.isBlank() || it.name.contains(query, true) || it.id.contains(query, true) }
+                    .filter { !prefs.modelHidden(p.id, it.id) || (prefs.providerId == p.id && prefs.modelId == it.id) }
                     .sortedWith(compareByDescending<com.prebot.forgepilot.api.ModelInfo> { it.release_date ?: "" }.thenBy { it.name })
                 if (ms.isNotEmpty()) {
                     item(key = "h-${p.id}") { ProviderHeader(p.id, p.name.ifBlank { p.id }) }
@@ -717,11 +721,14 @@ fun ModelSheet(start: String = "main", onTeam: (() -> Unit)? = null, onDismiss: 
                             m.limit?.context?.takeIf { it > 0 }?.let { add("${it / 1000}k ctx") }
                             if (m.supportsImages) add("images")
                             if (m.reasoning) add("reasoning")
-                        }.joinToString(" · ")
+                        }.joinToString(", ")
                         PickRow(m.name.ifBlank { m.id }, {
                             pickModel(p.id, m)
                             if (m.variantNames.isEmpty()) onDismiss()
-                        }, selected = sel, subtitle = meta.ifBlank { null })
+                        }, selected = sel, subtitle = meta.ifBlank { null }, onLongClick = {
+                            prefs.setModelHidden(p.id, m.id, true)
+                            com.prebot.forgepilot.Graph.chats.toasts.tryEmit(com.prebot.forgepilot.data.I18n.t("Hidden. Show hidden models at the bottom of the menu brings it back"))
+                        })
                     }
                 }
             }
@@ -739,7 +746,7 @@ fun ModelSheet(start: String = "main", onTeam: (() -> Unit)? = null, onDismiss: 
 }
 
 /**
- * ForgePilot input, laid out like the Claude app (measured off its screen at 1080px, 2.625 per dp).
+ * forgepilot input, laid out like the Claude app (measured off its screen at 1080px, 2.625 per dp).
  * One line, 62dp: +, the text, mic, send, 11dp in from every edge. Typing, a card: the text on top, under it
  * + on the left, mic and send on the right, 8.75dp from the edges.
  *
@@ -808,7 +815,7 @@ private val MORPH_EASE = androidx.compose.animation.core.CubicBezierEasing(0.05f
 private val CLOUD_TEXT = 18.sp
 
 /**
- * ForgePilot's send button. Idle: an ink circle with the arrow. While the agent works it is a quiet circle with a
+ * forgepilot's send button. Idle: an ink circle with the arrow. While the agent works it is a quiet circle with a
  * rounded square to stop; the work itself shows as the frost running round the input.
  */
 @Composable
@@ -905,7 +912,7 @@ private fun ClaudeModelMain(current: com.prebot.forgepilot.api.ModelInfo?, onDis
                     m.limit?.context?.takeIf { it > 0 }?.let { add("${it / 1000}k context") }
                     if (m.supportsImages) add("images")
                     if (m.reasoning) add("reasoning")
-                }.joinToString(" · ")
+                }.joinToString(", ")
                 Row(
                     Modifier.fillMaxWidth().background(c.surface).tap(scale = 1f) {
                         pickModel(pid, m)
@@ -951,7 +958,7 @@ private fun ClaudeModelMain(current: com.prebot.forgepilot.api.ModelInfo?, onDis
         }
         if (prefs.megaEnabled) Box(Modifier.padding(bottom = 14.dp)) {
             SettingsGroup {
-                SettingsRow("Mega search", subtitle = "Beta · searches the web for a long time", trailing = { if (prefs.megaArmed) Ico(Ic.Check, tint = c.link, size = 24.dp) }, onClick = { prefs.megaArmed = true; onDismiss() })
+                SettingsRow("Mega search", subtitle = "Beta, searches the web for a long time", trailing = { if (prefs.megaArmed) Ico(Ic.Check, tint = c.link, size = 24.dp) }, onClick = { prefs.megaArmed = true; onDismiss() })
             }
         }
         SettingsGroup {

@@ -159,7 +159,7 @@ fun ArtifactsScreen(nav: Nav, onMenu: () -> Unit) {
                                 Txt(a.sessionTitle, size = 16.sp, color = c.textDim, maxLines = 1)
                             }
                             Spacer(Modifier.height(4.dp))
-                            Txt(if (a.adds + a.dels > 0) "Edited ${ago(a.updated)} · +${a.adds} −${a.dels}" else "Edited ${ago(a.updated)}", size = 15.sp, color = c.textDim, maxLines = 1)
+                            Txt(if (a.adds + a.dels > 0) "Edited ${ago(a.updated)}, +${a.adds} −${a.dels}" else "Edited ${ago(a.updated)}", size = 15.sp, color = c.textDim, maxLines = 1)
                         }
                     }
                 }}
@@ -239,13 +239,13 @@ private fun saveToDownloads(ctx: android.content.Context, name: String, text: St
     if (android.os.Build.VERSION.SDK_INT >= 29) {
         val v = android.content.ContentValues().apply {
             put(android.provider.MediaStore.Downloads.DISPLAY_NAME, name)
-            put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/ForgePilot") // i18n-ignore
+            put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/forgepilot") // i18n-ignore
         }
         val uri = ctx.contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: error("no file")
         ctx.contentResolver.openOutputStream(uri)!!.use { it.write(text.toByteArray()) }
     } else {
         @Suppress("DEPRECATION")
-        val dir = java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS), "ForgePilot").apply { mkdirs() }
+        val dir = java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS), "forgepilot").apply { mkdirs() }
         java.io.File(dir, name).writeText(text)
     }
 }

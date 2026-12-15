@@ -60,7 +60,7 @@ import com.prebot.forgepilot.ui.theme.Oc
 import com.prebot.forgepilot.ui.theme.rememberMotionEnabled
 
 /**
- * The side menu in ForgePilot's new design: the ForgePilot mark on top, sections as plain lines, a hairline,
+ * The side menu in forgepilot's new design: the forgepilot mark on top, sections as plain lines, a hairline,
  * then the chats; search and a new chat button sit at the bottom. When the menu opens, its rows rise
  * into place one after another (20 ms apart, 150 ms each).
  */

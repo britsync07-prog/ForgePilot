@@ -137,7 +137,7 @@ object Oc {
 
     /** The current look (palettes, fonts, message style). */
     val look: Look @Composable @ReadOnlyComposable get() = Looks.of(Graph.prefs.edition)
-    /** ForgePilot in the new design (paper and ink); false in ForgePilot classic and in the other looks. */
+    /** forgepilot in the new design (paper and ink); false in forgepilot classic and in the other looks. */
     val almost: Boolean @Composable @ReadOnlyComposable get() = Graph.prefs.edition == "cloud" && Graph.prefs.cloudStyle != "classic"
     /** The Claude frame: every look except Terminal and Desktop. */
     val claudeLike: Boolean @Composable @ReadOnlyComposable get() = Looks.of(Graph.prefs.edition).frame == "claude"

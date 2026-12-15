@@ -182,7 +182,7 @@ fun UsageScreen(nav: Nav) {
                 SettingsGroup {
                     snap.byModel.take(12).forEach { m ->
                         SettingsRow(
-                            title = m.model.ifBlank { "unknown" }, subtitle = "${m.provider} · ${com.prebot.forgepilot.ui.components.Fmt.count(m.messages.toLong(), "reply", "replies")} · ${com.prebot.forgepilot.ui.components.Fmt.tokens(m.tokens)} tokens",
+                            title = m.model.ifBlank { "unknown" }, subtitle = "${m.provider}, ${com.prebot.forgepilot.ui.components.Fmt.count(m.messages.toLong(), "reply", "replies")}, ${com.prebot.forgepilot.ui.components.Fmt.tokens(m.tokens)} tokens",
                             trailing = {
                                 Column(horizontalAlignment = Alignment.End) {
                                     Txt("≈ " + money(m.cost), size = 17.sp)
@@ -210,7 +210,7 @@ fun UsageScreen(nav: Nav) {
             )
             Spacer(Modifier.height(16.dp))
             com.prebot.forgepilot.ui.components.SettingsGroup {
-                com.prebot.forgepilot.ui.components.SettingsRow("Your year with ForgePilot", subtitle = "Days, hours and what you talked about", icon = Ic.Clock, chevron = true, onClick = { nav.push(com.prebot.forgepilot.ui.Route.Reflect) })
+                com.prebot.forgepilot.ui.components.SettingsRow("Your year with forgepilot", subtitle = "Days, hours and what you talked about", icon = Ic.Clock, chevron = true, onClick = { nav.push(com.prebot.forgepilot.ui.Route.Reflect) })
             }
         }
     }

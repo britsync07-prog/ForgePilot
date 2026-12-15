@@ -121,7 +121,7 @@ private fun levelColor(f: Float, normal: Color) = when {
 private fun Ring(target: Float, color: Color, modifier: Modifier, stroke: Dp, square: Boolean = false) {
     val track = Oc.c.text.copy(alpha = 0.12f)
     val fa = androidx.compose.animation.core.animateFloatAsState(target, androidx.compose.animation.core.tween(400), label = "ring")
-    // ForgePilot: a dot where the ring starts, so an empty ring still reads as a meter and not a blank circle
+    // forgepilot: a dot where the ring starts, so an empty ring still reads as a meter and not a blank circle
     val startDot = Oc.look.id == "cloud"
     Canvas(modifier) {
         val f = fa.value
@@ -162,7 +162,7 @@ private fun resets(w: UsageWindow): String {
 @Composable
 private fun partColor(key: String): Color {
     val c = Oc.c
-    // ForgePilot: every slice its own hue and brightness, so neighbors differ even without color vision
+    // forgepilot: every slice its own hue and brightness, so neighbors differ even without color vision
     if (Oc.look.id == "cloud") return when (key) {
         "prompt" -> c.textDim
         "tools" -> if (c.isDark) Color(0xFF4F7CC2) else Color(0xFF5B8BD6)
@@ -227,7 +227,7 @@ private fun UsagePanel(chat: Chat?, nav: Nav, onDismiss: () -> Unit) {
         prefs.limitProviders.contains("opencode-go") -> "OpenCode Go, estimated"
         else -> "Your limits, estimated"
     }
-    val windows = listOf("5-hour limit" to snap.fiveHour, "Weekly · all models" to snap.week, "Monthly" to snap.month)
+    val windows = listOf("5-hour limit" to snap.fiveHour, "Weekly, all models" to snap.week, "Monthly" to snap.month)
 
     val shape: Shape = when (look) {
         "terminal" -> RectangleShape
@@ -236,7 +236,7 @@ private fun UsagePanel(chat: Chat?, nav: Nav, onDismiss: () -> Unit) {
         "kimi", "cloud" -> RoundedCornerShape(if (Oc.almost) 20.dp else 32.dp)
         else -> RoundedCornerShape(20.dp)
     }
-    // new ForgePilot design: a paper sheet with a 1px line, like the settings groups
+    // new forgepilot design: a paper sheet with a 1px line, like the settings groups
     val bg = when { Oc.almost -> c.surface; look == "terminal" -> c.bg; look == "chatgpt" || look == "kimi" || look == "cloud" -> c.surfaceHigh; else -> c.surface }
     val border = look !in setOf("chatgpt", "messenger", "cards")
 
@@ -261,7 +261,7 @@ private fun UsagePanel(chat: Chat?, nav: Nav, onDismiss: () -> Unit) {
                             "kimi", "cloud" -> Txt("Usage", Modifier.weight(1f), size = 20.sp, weight = FontWeight.SemiBold)
                             "notebook" -> androidx.compose.material3.Text(com.prebot.forgepilot.data.I18n.t("Usage so far"), Modifier.weight(1f), fontSize = 20.sp, fontFamily = Oc.reply, fontStyle = FontStyle.Italic, color = c.text)
                             "claude" -> Heading("Usage", Modifier.weight(1f), size = 20.sp)
-                            else -> Label("Plan usage limits · $plan", Modifier.weight(1f), size = 14.sp, color = c.textDim)
+                            else -> Label("Plan usage limits, $plan", Modifier.weight(1f), size = 14.sp, color = c.textDim)
                         }
                         Label(if (look == "terminal") "all →" else "See all →", Modifier.clip(CircleShape).tap { onDismiss(); nav.push(Route.Usage) }.padding(6.dp), size = 14.sp)
                     }
@@ -317,7 +317,7 @@ private fun LimitRow(label: String, w: UsageWindow) {
     if (look == "terminal") {
         val n = 18; val filled = (f * n).toInt()
         Txt("%-8s".format(label.substringBefore(" ").replace("-hour", "h").lowercase()) + "█".repeat(filled) + "░".repeat(n - filled) + "  %3d%%".format((f * 100).toInt()), size = 13.sp, family = Oc.mono, color = col, maxLines = 1)
-        Txt("        " + listOfNotNull(Fmt.spent(w), resets(w).lowercase()).joinToString(" · "), size = 12.sp, family = Oc.mono, color = c.textDim, maxLines = 1)
+        Txt("        " + listOfNotNull(Fmt.spent(w), resets(w).lowercase()).joinToString(", "), size = 12.sp, family = Oc.mono, color = c.textDim, maxLines = 1)
         return
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -364,7 +364,7 @@ private fun ContextBlock(chat: Chat?, ctx: ContextInfo?) {
             "kimi", "cloud" -> Txt("Context", Modifier.weight(1f), size = 18.sp, weight = FontWeight.SemiBold)
             else -> Label("Context window", Modifier.weight(1f), size = 14.sp, color = c.textDim)
         }
-        if (ctx != null && ctx.window > 0) Label("${k(ctx.used)} / ${k(ctx.window)} · ${(ctx.fraction * 100).toInt()}%", size = 13.sp, color = c.textDim)
+        if (ctx != null && ctx.window > 0) Label("${k(ctx.used)} / ${k(ctx.window)}, ${(ctx.fraction * 100).toInt()}%", size = 13.sp, color = c.textDim)
     }
     Spacer(Modifier.height(12.dp))
     when {

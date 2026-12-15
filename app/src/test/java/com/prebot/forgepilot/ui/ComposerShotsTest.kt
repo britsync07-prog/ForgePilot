@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The ForgePilot input on a 1080px wide phone at 2.625 px per dp (a Pixel 9a), idle and open with a draft, to lay
+ * The forgepilot input on a 1080px wide phone at 2.625 px per dp (a Pixel 9a), idle and open with a draft, to lay
  * next to the Claude app's screenshots pixel by pixel. Pictures go to app/build/shots.
  */
 @RunWith(RobolectricTestRunner::class)

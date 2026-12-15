@@ -1,5 +1,6 @@
 package com.prebot.forgepilot.ui.components
 
+import com.prebot.forgepilot.ui.theme.rememberSlowClock
 import android.graphics.Bitmap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -62,7 +63,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /*
- * The ForgePilot look. The mascot is the cloud from the official icon (the author's drawing): a white body,
+ * The forgepilot look. The mascot is the cloud from the official icon (the author's drawing): a white body,
  * grey steps, two tall eyes. The sky above the bar is a still pixel ridge
  * in blue tones, dense on the left and thinning to the right, darkened toward the background.
  */
@@ -174,24 +175,40 @@ private fun rememberSteps(periodMs: Long): androidx.compose.runtime.State<Int> {
 }
 
 /** The mascot's endless idle motion: blinking, looking around, floating. Null with motion off: a still frame. */
-private class IdleMotion(val blink: androidx.compose.runtime.State<Float>, val look: androidx.compose.runtime.State<Float>, val bob: androidx.compose.runtime.State<Float>)
+/**
+ * The same blink, look and float as before, worked out from a 30-steps-a-second clock instead of being animated on
+ * every frame of the screen: the cloud moves the same, a 120 Hz phone draws it four times less. Read while drawing.
+ */
+private class IdleMotion(private val clock: androidx.compose.runtime.State<Float>) {
+    private fun ms(period: Int) = ((clock.value * 1000f) % period)
+    private fun ease(f: Float) = androidx.compose.animation.core.FastOutSlowInEasing.transform(f.coerceIn(0f, 1f))
+    /** 1 for a moment every 4.4 seconds. */
+    val blink: Float get() = if (ms(4400) in 4140f..4300f) 1f else 0f
+    /** Looks around rarely and calmly: every 12 seconds to the left, then right, and back. */
+    val look: Float get() {
+        val m = ms(12000)
+        return when {
+            m < 6000f -> 0f
+            m < 6400f -> -ease((m - 6000f) / 400f)
+            m < 7600f -> -1f
+            m < 8200f -> -1f + 2f * ease((m - 7600f) / 600f)
+            m < 9400f -> 1f
+            m < 9800f -> 1f - ease((m - 9400f) / 400f)
+            else -> 0f
+        }
+    }
+    /** Up and down over 2.6 seconds each way. */
+    val bob: Float get() { val p = ms(5200) / 2600f; return if (p <= 1f) ease(p) else ease(2f - p) }
+}
 
 @Composable
 private fun rememberIdleMotion(): IdleMotion {
-    val t = rememberInfiniteTransition(label = "cloud")
-    val blinkT = t.animateFloat(0f, 1f, infiniteRepeatable(keyframes { durationMillis = 4400; 0f at 0; 0f at 4100; 1f at 4180; 1f at 4260; 0f at 4340 }), label = "blink")
-    // looks around rarely and calmly: every 12 seconds to the left, then right, and back
-    val lookT = t.animateFloat(0f, 0f, infiniteRepeatable(keyframes {
-        durationMillis = 12000
-        0f at 0; 0f at 6000; -1f at 6400 using androidx.compose.animation.core.FastOutSlowInEasing; -1f at 7600
-        1f at 8200 using androidx.compose.animation.core.FastOutSlowInEasing; 1f at 9400; 0f at 9800 using androidx.compose.animation.core.FastOutSlowInEasing
-    }), label = "look")
-    val bob = t.animateFloat(0f, 1f, infiniteRepeatable(tween(2600, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "bob")
-    return remember { IdleMotion(blinkT, lookT, bob) }
+    val clock = rememberSlowClock(30)
+    return remember { IdleMotion(clock) }
 }
 
 /**
- * The ForgePilot cloud mascot. Floats, blinks, now and then looks around; [watching] means it looks down
+ * The forgepilot cloud mascot. Floats, blinks, now and then looks around; [watching] means it looks down
  * at the input while someone types. While thinking, pixel rain falls under it.
  *
  * You can play with it:
@@ -308,6 +325,9 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
             androidx.compose.runtime.withFrameMillis { }
             clock = System.currentTimeMillis()
             hearts.removeAll { clock - it.born > it.life }
+            // in a holiday its flakes (leaves, bats) drift round it all the time, so this never stopped and the whole
+            // screen was drawn on every frame; while only they are there, 30 steps a second are enough
+            if (holiday?.ambient != null && hearts.all { it.kind == holiday.ambient }) com.prebot.forgepilot.ui.theme.awaitSlowTick(30)
         }
     }
     // someone started typing: it wakes up (if it dozed off) and looks down at the input
@@ -425,7 +445,8 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
     }
 
     val frameS = rememberSteps(if (thinking) 130 else 240)
-    val idleMotion = if (motion) rememberIdleMotion() else null
+    // asleep it lies still: nothing to animate, so no frames are drawn for it
+    val idleMotion = if (motion && mood != CloudMood.Sleep) rememberIdleMotion() else null
     val down by androidx.compose.animation.core.animateFloatAsState(if (watching) 1f else 0f, tween(200), label = "down")
     val tiltA by androidx.compose.animation.core.animateFloatAsState(tilt, tween(150), label = "tilt")
     val night = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) in 0..4 }
@@ -531,9 +552,9 @@ fun PixelCloud(modifier: Modifier, thinking: Boolean = false, interactive: Boole
     ) {
         // the cloud is centered; rain, "z" and hearts are drawn beyond the canvas edges
         val frame = frameS.value
-        val blinkT = idleMotion?.blink?.value ?: 0f
-        val lookT = idleMotion?.look?.value ?: 0f
-        val bob = idleMotion?.bob?.value ?: 0f
+        val blinkT = idleMotion?.blink ?: 0f
+        val lookT = idleMotion?.look ?: 0f
+        val bob = idleMotion?.bob ?: 0f
         val w = minOf(size.width * 0.9f, size.height * 0.85f * CW / CH)
         val k = w / CW
         val step = floor(26f * k).coerceAtLeast(1f)          // the cloud's "pixel"
@@ -662,7 +683,7 @@ private fun DrawScope.pixels(img: ImageBitmap, x: Float, y: Float, px: Float) = 
 )
 
 /**
- * The ForgePilot background: a few still, dim clouds on the background color, each screen with its own
+ * The forgepilot background: a few still, dim clouds on the background color, each screen with its own
  * layout. Images are cached by size, theme and screen.
  */
 object CloudBackdrop {
@@ -791,7 +812,7 @@ object CloudBackdrop {
 
 // ---------- splash ----------
 
-// 5×9 pixel letters for "ForgePilot"
+// 5×9 pixel letters for "forgepilot"
 private val GLYPHS = mapOf(
     'c' to listOf(".....", ".....", ".###.", "#...#", "#....", "#....", "#...#", ".###.", "....."),
     'l' to listOf("##...", ".#...", ".#...", ".#...", ".#...", ".#...", ".#...", "###..", "....."),
@@ -840,9 +861,9 @@ private class IntroArt(val mid: ImageBitmap, val left: ImageBitmap, val right: I
 }
 
 /**
- * The ForgePilot splash, a pixel-art night sky: stars blink, two clouds drift in from the sides, the middle
+ * The forgepilot splash, a pixel-art night sky: stars blink, two clouds drift in from the sides, the middle
  * cloud appears from left to right, the little cloud steps down and lands on it, blinks and looks around,
- * the letters "ForgePilot" pop up one by one, the cloud cheers. On exit the clouds part and drift away.
+ * the letters "forgepilot" pop up one by one, the cloud cheers. On exit the clouds part and drift away.
  */
 @Composable
 internal fun CloudIntro(t: Float, exit: Float = 0f) {
@@ -914,7 +935,7 @@ internal fun CloudIntro(t: Float, exit: Float = 0f) {
             drawContext.canvas.restore()
         }
 
-        val word = "ForgePilot"
+        val word = "forgepilot"
         val shown = ((t - 0.5f) / 0.3f).coerceIn(0f, 1f) * word.length
         val wa = (1f - e * 2f).coerceIn(0f, 1f)
         if (wa > 0f) drawPixelWord(word, snap((size.width - wordWidth(word) * px) / 2), top + (gh + 2) * px + e * 60f, px, shown, c.text.copy(alpha = wa), c.accent.copy(alpha = wa))
@@ -1062,7 +1083,7 @@ fun CloudWorkGlyph(work: Work, size: androidx.compose.ui.unit.Dp) {
     }
 }
 
-/** The ForgePilot work indicator: the cloud at work and a label with running dots. */
+/** The forgepilot work indicator: the cloud at work and a label with running dots. */
 @Composable
 internal fun CloudThinking(work: Work, modifier: Modifier) {
     val c = Oc.c

@@ -164,7 +164,7 @@ class OcUpdater(private val rt: RuntimeController, private val scope: CoroutineS
         val http = Graph.api.http.newBuilder().readTimeout(15, TimeUnit.SECONDS).build()
         fun get(path: String): String? = runCatching {
             http.newCall(Request.Builder().url("http://127.0.0.1:$port$path").header("Authorization", Credentials.basic("opencode", pass)).build()) // i18n-ignore
-                .execute().use { if (it.isSuccessful) it.body?.string() else null }
+                .execute().use { if (it.isSuccessful) it.body.string() else null }
         }.getOrNull()
         try {
             var health: String? = null
@@ -178,7 +178,7 @@ class OcUpdater(private val rt: RuntimeController, private val scope: CoroutineS
             val providers = runCatching { Json.parseToJsonElement(get("/config/providers")!!).jsonObject["providers"]!!.jsonArray }.getOrNull()
             if (providers == null || providers.none { (it.jsonObject["models"] as? JsonObject)?.isNotEmpty() == true }) return "the models did not load"
             val plugins = runCatching { Json.parseToJsonElement(get("/config")!!).jsonObject["plugin"]!!.jsonArray.map { (it as JsonPrimitive).content } }.getOrNull()
-            if (plugins == null || plugins.none { "ForgePilot-brain" in it }) return "the ForgePilot plugin did not load"
+            if (plugins == null || plugins.none { "forgepilot-brain" in it }) return "the forgepilot plugin did not load"
             return null
         } finally {
             p.destroy(); if (!p.waitFor(3, TimeUnit.SECONDS)) p.destroyForcibly()

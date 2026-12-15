@@ -7,7 +7,7 @@ import com.prebot.forgepilot.ui.theme.OcColors
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Secondary text in ForgePilot stays readable (WCAG AA, 4.5:1) on every background it sits on, in both themes. */
+/** Secondary text in forgepilot stays readable (WCAG AA, 4.5:1) on every background it sits on, in both themes. */
 class ContrastTest {
     private fun ratio(a: Color, b: Color): Double {
         val (hi, lo) = listOf(a.luminance().toDouble(), b.luminance().toDouble()).sortedDescending()

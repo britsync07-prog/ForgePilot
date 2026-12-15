@@ -39,7 +39,7 @@ class RuntimeController(
     }
 
     val state = MutableStateFlow<RuntimeState>(
-        if (!paths.localSupported || prefs.runtimeReady && paths.rootfsReady && paths.opencodeBin.exists()) RuntimeState.Stopped else RuntimeState.NotInstalled
+        if (!paths.localSupported || prefs.runtimeReady && paths.opencodeBin.exists()) RuntimeState.Stopped else RuntimeState.NotInstalled
     )
     val log = MutableStateFlow<List<String>>(emptyList())
 
@@ -99,6 +99,16 @@ class RuntimeController(
         if (state.value is RuntimeState.Stopped) startServer()
     }
 
+    /** Stops the server, deletes the undo history (gigabytes after long tasks), starts it again. Chats stay. */
+    suspend fun clearUndoHistory() = withContext(Dispatchers.IO) {
+        val was = serverAlive
+        stopServer()
+        kotlinx.coroutines.withTimeoutOrNull(15_000) { while (serverAlive) kotlinx.coroutines.delay(200) }
+        Storage.clearSnapshots(paths)
+        logLine("Undo history cleared") // i18n-ignore
+        if (was) startServer()
+    }
+
     private fun OC_URL_OR(v: String) = ocUrl(v)
 
     private fun installOpencode(version: String, url: String, sha: String?) {
@@ -147,7 +157,7 @@ class RuntimeController(
             f.delete()
             f.writeText(text)
         }
-        if (!Dns.write(paths, Dns.servers(app))) logLine("DNS setup failed")
+        Dns.write(paths, Dns.servers(app))
         w("/etc/hosts", "127.0.0.1 localhost\n::1 localhost ip6-localhost\n")
         w("/etc/hostname", "opencode-mobile\n")
         // apt inside proot can't drop privileges to the _apt user.
@@ -191,14 +201,8 @@ class RuntimeController(
             val pb = ProcessBuilder(cmd).redirectErrorStream(true)
             pb.environment().putAll(proot.env())
             val p = try { pb.start() } catch (e: Exception) {
-                val message = "Could not start proot: ${e.message}"
-                logLine(message) // i18n-ignore
-                state.value = RuntimeState.Crashed(message)
-                val now = System.currentTimeMillis()
-                if (now - windowStart > 120_000) { failures = 0; windowStart = now }
-                failures++
-                delay((1500L * failures).coerceAtMost(30_000))
-                continue
+                state.value = RuntimeState.Crashed("Could not start proot: ${e.message}")
+                return@withContext
             }
             process = p
             val reader = launch { runCatching { p.inputStream.bufferedReader().forEachLine { logLine(it) } } }
@@ -221,7 +225,7 @@ class RuntimeController(
                     var bad = 0
                     while (isActive && p.isAlive) {
                         delay(15_000)
-                        val ok = runCatching { kotlinx.coroutines.withTimeout(10_000) { api.healthVersionOrThrow() } }.isSuccess
+                        val ok = runCatching { kotlinx.coroutines.withTimeout(12_000) { api.healthVersionOrThrow(patient = true) } }.isSuccess
                         bad = if (ok) 0 else bad + 1
                         if (bad >= 3) { logLine("Server stopped answering — restarting"); kill(p); break } // i18n-ignore
                     }
@@ -284,7 +288,7 @@ class RuntimeController(
             // a server deep in a reply can be slow to answer: give it time, and never cut a reply that is
             // still running (that ended it with "All fibers interrupted"); the minute watchdog still catches a real hang
             repeat(3) { i ->
-                if (runCatching { kotlinx.coroutines.withTimeout(12_000) { api.healthVersionOrThrow() } }.isSuccess) return@launch
+                if (runCatching { kotlinx.coroutines.withTimeout(12_000) { api.healthVersionOrThrow(patient = true) } }.isSuccess) return@launch
                 if (Graph.chats.statuses.value.isNotEmpty()) return@launch
                 if (i < 2) delay(2_000)
             }
@@ -353,7 +357,10 @@ class RuntimeController(
         Storage.slimApt(paths)
         val pkgs = if (compilers) "build-essential" else "git ripgrep curl ca-certificates openssh-client unzip less nano python3" // i18n-ignore
         val script = "rm -rf /var/lib/apt/lists/* && apt-get update && apt-get install -y --no-install-recommends $pkgs; rc=\$?; apt-get clean; exit \$rc"
-        return runGuest(listOf("/bin/bash", "-lc", script), onLine = onLine)
+        return runGuest(listOf("/bin/bash", "-lc", script), onLine = onLine).also {
+            Toolbox.forget()
+            if (it == 0) { if (compilers) prefs.compilersUpdated = System.currentTimeMillis() else prefs.devToolsUpdated = System.currentTimeMillis() }
+        }
     }
 
     fun resetRuntime() {

@@ -19,7 +19,7 @@ import com.prebot.forgepilot.ui.theme.Ic
 import com.prebot.forgepilot.ui.theme.LocalOc
 import com.prebot.forgepilot.ui.theme.Looks
 
-/** The ForgePilot look in one theme, for previews (prefs are made on the spot: there's no app in the preview). */
+/** The forgepilot look in one theme, for previews (prefs are made on the spot: there's no app in the preview). */
 @Composable
 private fun CloudPreview(dark: Boolean, content: @Composable () -> Unit) {
     if (!Graph.isPrefsReady()) Graph.prefs = Prefs(LocalContext.current)

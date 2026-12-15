@@ -40,7 +40,7 @@ import com.prebot.forgepilot.ui.theme.Oc
 import com.prebot.forgepilot.ui.theme.screenBackdrop
 
 /**
- * The "ForgePilot" tab in settings (only in the ForgePilot look): a live preview of the mascot, what it
+ * The "forgepilot" tab in settings (only in the forgepilot look): a live preview of the mascot, what it
  * can do and reacts to, its outfit (by date, none, or any by hand), stats and the room.
  */
 @Composable
@@ -53,7 +53,7 @@ fun MascotSettings(nav: Nav) {
     fun toggle(set: (Boolean) -> Unit): (Boolean) -> Unit = { set(it); rev++ }
 
     Column(Modifier.fillMaxSize().screenBackdrop("MascotSettings")) {
-        TopBar("ForgePilot", left = { IconBtn(Ic.Back, { nav.pop() }) })
+        TopBar("forgepilot", left = { IconBtn(Ic.Back, { nav.pop() }) })
         // the scroll lives outside the redraw, or every switch threw the screen back to the top
         val scroll = rememberScrollState()
         key(rev) {
@@ -69,7 +69,7 @@ fun MascotSettings(nav: Nav) {
 
                 SectionLabel("In chats")
                 SettingsGroup {
-                    SettingsRow("The assistant is ForgePilot", subtitle = "Knows its name, that it's a cloud living in this app, and names its real model when asked", icon = Ic.Chat,
+                    SettingsRow("The assistant is forgepilot", subtitle = "Knows its name, that it's a cloud living in this app, and names its real model when asked", icon = Ic.Chat,
                         trailing = { OcSwitch(p.mascotPersona, toggle { p.mascotPersona = it }) })
                 }
 
@@ -107,7 +107,7 @@ fun MascotSettings(nav: Nav) {
 }
 
 private fun outfitLabel(v: String): String = when (v) {
-    "auto" -> "By date" + (Holiday.now()?.let { h -> Holiday.wardrobe.firstOrNull { it.second == h }?.first?.let { " · $it today" } } ?: "")
+    "auto" -> "By date" + (Holiday.now()?.let { h -> Holiday.wardrobe.firstOrNull { it.second == h }?.first?.let { ", $it today" } } ?: "")
     "off" -> "None"
     else -> Holiday.wardrobe.firstOrNull { it.second.name == v }?.first ?: v
 }

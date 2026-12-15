@@ -38,10 +38,9 @@ class Look(
     val sendColor: ((OcColors) -> Color)? = null,
 )
 
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 private fun v(res: Int, w: Int) = Font(res, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 
-/** Red Hat Display Bold: the ForgePilot and almost wordmarks in the new design, Latin only (OFL). */
+/** Red Hat Display Bold: the forgepilot and almost wordmarks in the new design, Latin only (OFL). */
 val MarkFamily = FontFamily(Font(R.font.red_hat_display_bold, FontWeight.Bold))
 /** JetBrains Mono for code (OFL). */
 val JetBrainsMono = FontFamily(v(R.font.jetbrains_mono, 400), v(R.font.jetbrains_mono, 500), v(R.font.jetbrains_mono, 600), v(R.font.jetbrains_mono, 700))
@@ -57,21 +56,21 @@ private fun pal(
 )
 
 object Looks {
-    // ForgePilot, the new design (almost): warm paper and near-black ink, flat sheets with 1px lines, no
+    // forgepilot, the new design (almost): warm paper and near-black ink, flat sheets with 1px lines, no
     // accent color of its own. The pixel cloud mascot stays as it is; everything around it is plain.
     val cloud = Look(
-        "cloud", "ForgePilot", "Paper and ink, flat, the little cloud",
+        "cloud", "forgepilot", "Paper and ink, flat, the little cloud",
         pal(true, 0xFF141413, 0xFF1D1C1A, 0xFF262522, 0xFFF0EEE6, 0xFFA3A199, 0xFF2D2C29, 0xFFF0EEE6, 0xFFD4D1C8, 0xFF262522, 0xFF1D1C1A, 0xFF2D2C29),
         pal(false, 0xFFF0EEE6, 0xFFFAF9F5, 0xFFE3DACC, 0xFF141413, 0xFF5E5D58, 0xFFD6D3C9, 0xFF141413, 0xFF3D3D3A, 0xFFE3DACC, 0xFFFAF9F5, 0xFFD6D3C9),
         compact = true,
     )
 
-    // ForgePilot classic: the Kimi frame, a pixel cloud instead of the ball, a strip of pixel clouds on top.
+    // forgepilot classic: the Kimi frame, a pixel cloud instead of the ball, a strip of pixel clouds on top.
     // The sky of a photo of dark clouds at night (cold blue-black) under neutral grey text, frames and
     // icons; the clouds' warm stone color is kept for the clouds alone. Same id as the new design: it's
     // the same look, picked with Graph.prefs.cloudStyle.
     val cloudClassic = Look(
-        "cloud", "ForgePilot classic", "Night sky, pixel clouds, a little cloud mascot",
+        "cloud", "forgepilot classic", "Night sky, pixel clouds, a little cloud mascot",
         pal(true, 0xFF04070C, 0xFF111317, 0xFF1B1C1F, 0xFFE6E8EB, 0xFF8B9199, 0xFF24272C, 0xFFC9CFD8, 0xFFC9CFD8, 0xFF1B1C20, 0xFF080B10, 0xFF1E2228),
         pal(false, 0xFFF7F8FA, 0xFFEEF0F3, 0xFFE4E7EB, 0xFF15171A, 0xFF5F656D, 0xFFDDE1E6, 0xFF3E4652, 0xFF3E4652, 0xFFE9ECF0, 0xFFEEF0F3, 0xFFDCE3EC),
         compact = true,
@@ -79,7 +78,7 @@ object Looks {
 
     val all = listOf(cloud)
     fun of(id: String): Look = all.firstOrNull { it.id == id }?.let { if (it === cloud && classic) cloudClassic else it } ?: of("cloud")
-    /** ForgePilot in its classic pixel design. */
+    /** forgepilot in its classic pixel design. */
     val classic: Boolean get() = com.prebot.forgepilot.Graph.prefs.cloudStyle == "classic"
 }
 
@@ -90,7 +89,7 @@ val OcColors.claudeTop: Color get() = if (isDark) Color(0xFF0B0B0B) else Color(0
 val String.kimiLike: Boolean get() = this == "kimi" || this == "cloud"
 
 /**
- * Background of a regular screen (settings, menu, lists): dim clouds for ForgePilot, the background color for the rest.
+ * Background of a regular screen (settings, menu, lists): dim clouds for forgepilot, the background color for the rest.
  * [variant] is the screen name: each has its own cloud layout.
  */
 @androidx.compose.runtime.Composable
@@ -101,12 +100,12 @@ fun androidx.compose.ui.Modifier.screenBackdrop(variant: String): androidx.compo
 }
 
 /**
- * Background for the look: pixel clouds in ForgePilot classic, the plain background color everywhere else.
+ * Background for the look: pixel clouds in forgepilot classic, the plain background color everywhere else.
  */
 @androidx.compose.runtime.Composable
 fun androidx.compose.ui.Modifier.lookBackdrop(home: Boolean = false): androidx.compose.ui.Modifier {
     val c = Oc.c
-    // ForgePilot: on home and in chat the clouds are only at the top, the input area stays clean
+    // forgepilot: on home and in chat the clouds are only at the top, the input area stays clean
     if (Oc.look.id == "cloud" && Looks.classic) return with(com.prebot.forgepilot.ui.components.CloudBackdrop) { backdrop(c.bg, c.isDark, if (home) "home" else "chat", topOnly = true) }
     return this.background(c.bg)
 }

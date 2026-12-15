@@ -11,24 +11,7 @@ import kotlin.reflect.KProperty
 
 /** App settings. Each field is Compose state stored in SharedPreferences. */
 class Prefs(ctx: Context) {
-    private val context = ctx
     private val sp: SharedPreferences = ctx.getSharedPreferences("oc", Context.MODE_PRIVATE)
-
-    private fun secret(key: String, def: String): String {
-        val value = Secrets.get(context, key)
-        val old = sp.getString(key, null)
-        if (old != null) {
-            if (value == null) {
-                Secrets.put(context, key, old)
-                if (Secrets.get(context, key) == old) sp.edit().remove(key).apply()
-            } else {
-                sp.edit().remove(key).apply()
-            }
-        }
-        return value ?: old ?: def
-    }
-
-    private fun putSecret(key: String, value: String) = Secrets.put(context, key, value)
 
     init {
         // chat background, quick replies, borrowed looks and the mascot's own vibration are gone: drop what they kept
@@ -101,7 +84,7 @@ class Prefs(ctx: Context) {
     var tabsInChat by bool("tabs_in_chat", false)         // false: a chat takes the whole screen
     var listGroup by str("list_group", "")                // day | status | folder | none; "" follows drawerByDay
     var plusStyle by str("plus_style", "popover")         // popover | sheet
-    var replyFiles by bool("reply_files", true)           // "Files · 3" under a reply that changed files
+    var replyFiles by bool("reply_files", true)           // "Files, 3" under a reply that changed files
     var composerChips by bool("composer_chips", true)     // folder · branch above the input in a code chat
     var micHold by bool("mic_hold", true)                 // hold the mic to dictate, let go to insert
     var searchProjects by bool("search_projects", true)   // search finds projects too
@@ -112,19 +95,37 @@ class Prefs(ctx: Context) {
     // Appearance
     /** Providers hidden from the model menus (comma-separated); they stay connected and in Settings. */
     var hiddenProviders by str("hidden_providers", "")
+    /** Single models hidden from the model menus ("provider/model", comma-separated): a key that can't use one, a list too long. */
+    var hiddenModels by str("hidden_models", "")
+    fun modelHidden(provider: String, model: String) = "$provider/$model" in hiddenModels.split(',')
+    fun setModelHidden(provider: String, model: String, hide: Boolean) {
+        val l = hiddenModels.split(',').filter { it.isNotBlank() && it != "$provider/$model" }
+        hiddenModels = (if (hide) l + "$provider/$model" else l).joinToString(",")
+    }
     fun providerHidden(id: String) = id.isNotBlank() && id in hiddenProviders.split(',')
     fun hideProvider(id: String, hide: Boolean) {
         val l = hiddenProviders.split(',').filter { it.isNotBlank() && it != id }
         hiddenProviders = (if (hide) l + id else l).joinToString(",")
     }
-    var customInstructions by str("custom_instructions", "")  // the user's own words to the model, sent with every message
+    var customInstructions by str("custom_instructions", "")  // the first version's single text; moved into a set (Instructions)
+    var instructionSets by str("instruction_sets", "")        // JSON list of named sets
+    var activeInstructions by str("active_instructions", "")  // id of the set in use
+    var instructionsOn by bool("instructions_on", true)
+    var instructionsReplacePersona by bool("instructions_replace_persona", false)
+    /** Models pinned to the top of the model panel by a long press, provider/model, in the order pinned. */
+    var pinnedModels by str("pinned_models", "")
+    fun modelPinned(provider: String, model: String) = "$provider/$model" in pinnedModels.split(',')
+    fun setModelPinned(provider: String, model: String, pin: Boolean) {
+        val l = pinnedModels.split(',').filter { it.isNotBlank() && it != "$provider/$model" }
+        pinnedModels = (if (pin) l + "$provider/$model" else l).joinToString(",")
+    }
     var recentModels by str("recent_models", "")      // provider/model, comma-separated, most recent first
-    /** The interface: only ForgePilot's own looks stay; one borrowed from another app reads as ForgePilot. */
+    /** The interface: only forgepilot's own looks stay; one borrowed from another app reads as forgepilot. */
     var edition: String
         get() = editionStored.takeIf { it == "cloud" } ?: "cloud"
         set(v) { editionStored = v }
     private var editionStored by str("edition", "cloud")
-    /** ForgePilot's design: "new" (paper and ink, flat) or "classic" (night sky and pixel clouds). */
+    /** forgepilot's design: "new" (paper and ink, flat) or "classic" (night sky and pixel clouds). */
     var cloudStyle by str("cloud_style", "new")
     var colorMode by str("color_mode", "system")      // system | light | dark
     /** Dark theme on pure black, for OLED screens. */
@@ -165,7 +166,7 @@ class Prefs(ctx: Context) {
     var limitWarned by str("limit_warned", "")       // the window already warned about, "5-hour@<reset>"
     var language by str("language", "system")         // system | en | ru: the app's own words
     var accessBannerHidden by bool("access_banner_hidden", false)  // dismissed the hint about background work and notifications
-    // the ForgePilot mascot: the "ForgePilot" tab in settings
+    // the forgepilot mascot: the "forgepilot" tab in settings
     var mascotOn by bool("mascot_on", true)
     /** The mascot follows the app's own vibration switch. */
     val mascotHaptics: Boolean get() = haptics
@@ -175,7 +176,7 @@ class Prefs(ctx: Context) {
     var mascotMorning by bool("mascot_morning", true)
     var mascotSeasonal by bool("mascot_seasonal", true)      // snow, leaves, confetti, sneezes
     var mascotOutfit by str("mascot_outfit", "auto")        // auto, off or a holiday name
-    var mascotPersona by bool("mascot_persona", true)       // the agent introduces itself as the ForgePilot cloud
+    var mascotPersona by bool("mascot_persona", true)       // the agent introduces itself as the forgepilot cloud
     var petCount by str("pet_count", "0")             // how many times the mascot was petted
     var lastMorning by str("last_morning", "")         // the day the mascot already did its morning stretch
     var pongLevel by str("pong_level", "normal")       // easy, normal, hard: how quick the mascot is at ping-pong
@@ -188,14 +189,12 @@ class Prefs(ctx: Context) {
     var teamFileLast by str("team_file_last", "")      // the team file as the app last wrote it
     var teamMax by str("team_max", "3")                 // auto: the most helpers allowed
     var teamAlways by str("team_always", "")            // provider/model per line: helpers that never ask first
-    var brainStyle by bool("brain_style", true)         // brief replies, every step checked (ForgePilot-brain plugin)
+    var brainStyle by bool("brain_style", true)         // brief replies, every step checked (forgepilot-brain plugin)
     var brainPrune by str("brain_prune", "8000")       // tool output cut to head and tail above this many characters; 0 keeps it
     var updateAuto by bool("update_auto", true)          // check GitHub releases on launch
     var autoResume by bool("auto_resume", false)          // a task cut off by a stopped server continues by itself
     var phoneTools by bool("phone_tools", true)          // "phone" MCP: the agent can act on this phone
-    var phoneToken: String
-        get() = secret("phone_token", "")
-        set(value) = putSecret("phone_token", value)
+    var phoneToken by str("phone_token", "")
     var phoneToolsOff by str("phone_tools_off", "")      // disabled tools, comma-separated
     var liveNotify by bool("live_notify", true)          // notification with work progress and permission buttons
     var busyIds by str("busy_ids", "")                   // sessions that were running at the last known state
@@ -205,9 +204,7 @@ class Prefs(ctx: Context) {
     var appIcon by str("app_icon", "look_cloud")
     var uiScale by str("ui_scale", "100")             // 90 | 100 | 110 | 120
     var incognitoIds by str("incognito_ids", "")
-    var devicesJson: String
-        get() = secret("devices", "[]")
-        set(value) = putSecret("devices", value)
+    var devicesJson by str("devices", "[]")
     var memoryEnabled by bool("memory_enabled", true)
     var memoryCustom by str("memory_custom", "")
     /** Save on its own (true) or only when asked to "remember". */
@@ -252,6 +249,14 @@ class Prefs(ctx: Context) {
     // Server
     var serverPort by str("server_port", if (com.prebot.forgepilot.BuildConfig.DEBUG) "4196" else "4096")
     var keepAwake by bool("keep_awake", true)
+    /** OpenCode's undo history (snapshots of the project before each edit); off saves gigabytes, edits can't be undone then. */
+    var undoHistory by bool("undo_history", true)
+    /** When dev tools and compilers were last installed or updated: "Update" runs at most once a day. */
+    var devToolsUpdated by lng("dev_tools_updated", 0L)
+    var compilersUpdated by lng("compilers_updated", 0L)
+    /** The app version and time the space was last counted (StorageCheck). */
+    var storageCheckedVersion by lng("storage_checked_version", 0L)
+    var storageCheckedAt by lng("storage_checked_at", 0L)
     var autoStartServer by bool("auto_start", true)
     var noSeccomp by bool("no_seccomp", false)
     var runtimeReady by bool("runtime_ready", false)
@@ -290,14 +295,14 @@ class Prefs(ctx: Context) {
 
     val serverPassword: String
         get() {
-            var p: String? = secret("server_password", "").takeIf { it.isNotEmpty() }
+            var p = sp.getString("server_password", null)
             if (p == null) {
                 val chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
                 val r = SecureRandom()
                 p = (1..32).map { chars[r.nextInt(chars.length)] }.joinToString("")
-                putSecret("server_password", p)
+                sp.edit().putString("server_password", p).apply()
             }
-            return p!!
+            return p
         }
 
     fun pinnedSet(): Set<String> = pinned.split(',').filter { it.isNotBlank() }.toSet()

@@ -46,10 +46,10 @@ fun IntegrationsScreen(nav: Nav) {
         TopBar("Integrations", left = { IconBtn(Ic.Back, { nav.pop() }) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 32.dp)) {
             Txt(
-                "Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask ForgePilot to \"make a Telegram bot integration\" and it appears here.",
+                "Bots and bridges: a Telegram or Discord bot that answers with your agent, a webhook, anything. Their chats show in the chat list with the history. Ask forgepilot to \"make a Telegram bot integration\" and it appears here.",
                 size = 15.sp, color = c.textDim, lineHeight = 21.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
-            if (list.isEmpty()) com.prebot.forgepilot.ui.components.EmptyState(com.prebot.forgepilot.ui.theme.Ic.Puzzle, "No integrations yet", "Ask ForgePilot in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.", Modifier.padding(top = 24.dp))
+            if (list.isEmpty()) com.prebot.forgepilot.ui.components.EmptyState(com.prebot.forgepilot.ui.theme.Ic.Puzzle, "No integrations yet", "Ask forgepilot in a chat to make one. They live in ~/.config/opencode/integrations inside the environment.", Modifier.padding(top = 24.dp))
             else SettingsGroup {
                 list.forEach { i ->
                     SettingsRow(i.name, subtitle = i.description.ifBlank { i.command }, icon = Ic.Bot, chevron = true,

@@ -424,13 +424,13 @@ class ChatHub(private val api: OpenCodeApi, private val events: EventHub, privat
             }
             // agent team: helpers in the config and a note to the main agent on how to use them
             val team = run { Team.sync(); Team.instruction() }
-            // in the ForgePilot look the agent is the ForgePilot cloud (Persona), unless turned off
+            // in the forgepilot look the agent is the forgepilot cloud (Persona), unless turned off
             // anonymous chat: tell the agent not to remember anything from it
             val anon = if (isIncognito(sessionId)) "This is an anonymous chat. Do not save anything from it to memory, notes or files outside the task." else null // i18n-ignore
             val memory = if (prefs.memoryOn(sessionId) && !Graph.devices.isRemote) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Memory.systemBlock() } else null
             api.promptAsync(
                 sessionId, dir, parts, mega?.provider ?: prefs.providerId, mega?.model ?: prefs.modelId, prefs.agent, if (mega?.model != null) "" else prefs.variant,
-                listOfNotNull(Persona.instruction(), customInstructions(), team, anon, memory, mega?.system, PLAN_INSTRUCTION, ASK_INSTRUCTION, Plot.INSTRUCTION, com.prebot.forgepilot.ui.components.Charts.INSTRUCTION).joinToString("\n\n").ifBlank { null },
+                listOfNotNull(Persona.instruction().takeUnless { Instructions.replacesPersona() }, Instructions.block(), com.prebot.forgepilot.runtime.Toolbox.instruction(), team, anon, memory, mega?.system, PLAN_INSTRUCTION, ASK_INSTRUCTION, Plot.INSTRUCTION, com.prebot.forgepilot.ui.components.Charts.INSTRUCTION).joinToString("\n\n").ifBlank { null },
             )
             if (!internal) {
                 val replies = chat(sessionId).messages.count { !it.info.isUser }
@@ -440,11 +440,6 @@ class ChatHub(private val api: OpenCodeApi, private val events: EventHub, privat
             localId?.let { chat(sessionId).dropLocal(it) }
             throw e
         }
-    }
-
-    /** What the user wrote in Settings → Capabilities → Custom instructions, as it is. */
-    private fun customInstructions(): String? = prefs.customInstructions.trim().takeIf { it.isNotEmpty() }?.let {
-        "The user's own instructions for every reply (from their settings):\n$it" // i18n-ignore
     }
 
     /**

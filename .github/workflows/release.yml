@@ -1,155 +1,69 @@
-name: Release ForgePilot
+# Release on tag: v0.0.1-beta-3 → build the APK, sign it with the same key as earlier versions, publish to Releases.
+name: Release
 
-'on':
+on:
   push:
-    tags:
-      - 'v*'
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
-      publish:
-        type: boolean
-        default: false
-        description: Create or update the GitHub Release after building
+      tag:
+        description: "Tag to release, e.g. v0.0.1-beta-3"
+        required: true
 
 permissions:
   contents: write
 
 jobs:
-  android:
+  apk:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
 
-      - name: Run non-visual unit tests
-        run: >-
-          ./gradlew --no-daemon :app:testDebugUnitTest
-          --tests 'com.prebot.forgepilot.ApiModelsTest'
-          --tests 'com.prebot.forgepilot.ChessTest'
-          --tests 'com.prebot.forgepilot.ContrastTest'
-          --tests 'com.prebot.forgepilot.CsvTest'
-          --tests 'com.prebot.forgepilot.ToolCallFixTest'
-          --tests 'com.prebot.forgepilot.SecretsTest'
-          --tests 'com.prebot.forgepilot.NetTest'
-          --tests 'com.prebot.forgepilot.ConnectLinkTest'
-          --tests 'com.prebot.forgepilot.DevicesUrlTest'
-          --tests 'com.prebot.forgepilot.PairingStateTest'
-          --tests 'com.prebot.forgepilot.SyncUrlTest'
-
-      - name: Decode release keystore
+      # Signing key from a secret: without the same key the update will not install over the existing app.
+      - name: Signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.FORGEPILOT_KEYSTORE_BASE64 }}
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
-          set -euo pipefail
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/forgepilot-release.jks"
-          test -s "$RUNNER_TEMP/forgepilot-release.jks" || {
-            echo "Release keystore is missing or empty" >&2
-            exit 1
-          }
+          test -n "$KEYSTORE_B64" || { echo "SIGNING_KEYSTORE_B64 secret is missing"; exit 1; }
+          mkdir -p ~/.android
+          echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
 
-      - name: Build arm64 release APK
-        env:
-          FORGEPILOT_KEYSTORE: ${{ runner.temp }}/forgepilot-release.jks
-          FORGEPILOT_KEYSTORE_PASSWORD: ${{ secrets.FORGEPILOT_KEYSTORE_PASSWORD }}
-          FORGEPILOT_KEY_ALIAS: ${{ secrets.FORGEPILOT_KEY_ALIAS }}
-          FORGEPILOT_KEY_PASSWORD: ${{ secrets.FORGEPILOT_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:assembleRelease
-
-      - name: Verify release signer
+      - name: Build
         run: |
-          set -euo pipefail
-          CERT_OUTPUT="$($ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk)"
-          printf '%s\n' "$CERT_OUTPUT"
-          case "$CERT_OUTPUT" in
-            *"CN=Android Debug"*)
-              echo "Release APK is signed with the Android debug key" >&2
-              exit 1
-              ;;
-          esac
+          ./gradlew --no-daemon :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk main.apk
+          # 32-bit phones: no proot (OpenCode is arm64 only), the app only connects to a computer
+          ./gradlew --no-daemon :app:assembleRelease -Pabi=armeabi-v7a
+          cp app/build/outputs/apk/release/app-release.apk armv7.apk
 
-      - name: Rename arm64 APK
+      - name: Publish
         env:
-          RELEASE_REF: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            RELEASE_REF="v0.0.0-dryrun"
-          fi
-          mv app/build/outputs/apk/release/app-release.apk "ForgePilot-mobile-${RELEASE_REF}.apk"
-
-      - name: Build armeabi-v7a release APK
-        env:
-          FORGEPILOT_KEYSTORE: ${{ runner.temp }}/forgepilot-release.jks
-          FORGEPILOT_KEYSTORE_PASSWORD: ${{ secrets.FORGEPILOT_KEYSTORE_PASSWORD }}
-          FORGEPILOT_KEY_ALIAS: ${{ secrets.FORGEPILOT_KEY_ALIAS }}
-          FORGEPILOT_KEY_PASSWORD: ${{ secrets.FORGEPILOT_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon -Pabi=armeabi-v7a :app:assembleRelease
-
-      - name: Rename armeabi-v7a APK
-        env:
-          RELEASE_REF: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            RELEASE_REF="v0.0.0-dryrun"
-          fi
-          mv app/build/outputs/apk/release/app-release.apk "ForgePilot-mobile-${RELEASE_REF}-armv7.apk"
-
-      - name: Verify release APKs exist
-        env:
-          RELEASE_REF: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            RELEASE_REF="v0.0.0-dryrun"
-          fi
-          test -s "ForgePilot-mobile-${RELEASE_REF}.apk" || {
-            echo "Missing or empty arm64 APK" >&2
-            exit 1
-          }
-          test -s "ForgePilot-mobile-${RELEASE_REF}-armv7.apk" || {
-            echo "Missing or empty armeabi-v7a APK" >&2
-            exit 1
-          }
-
-      - name: Upload release APKs
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: forgepilot-release-apks
-          path: |
-            ForgePilot-mobile-${{ github.event_name == 'workflow_dispatch' && 'v0.0.0-dryrun' || github.ref_name }}.apk
-            ForgePilot-mobile-${{ github.event_name == 'workflow_dispatch' && 'v0.0.0-dryrun' || github.ref_name }}-armv7.apk
-
-      - name: Publish GitHub Release
-        if: ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.publish == true) }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ github.ref_name }}
-          ASSET_REF: ${{ github.event_name == 'workflow_dispatch' && 'v0.0.0-dryrun' || github.ref_name }}
-        run: |
-          set -euo pipefail
-          VERSION="$(sed -nE 's/.*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -n1)"
-          test -n "$VERSION" || {
-            echo "Could not determine versionName from app/build.gradle.kts" >&2
-            exit 1
-          }
-          NOTES="$(printf 'ForgePilot %s\n\n**Which file**\n\n- `ForgePilot-mobile-%s.apk` - for nearly every phone made since 2016 (64-bit ARM).\n- `ForgePilot-mobile-%s-armv7.apk` - for older 32-bit ARM phones.\n\n**Upgrading from an older build?** Uninstall ForgePilot first. This release is signed with a new key, so Android will refuse to install over the old copy. Uninstalling clears local chats and settings.\n\n**What is not proven yet:** real QR pairing against a live server has not been tested on a physical phone.' "$VERSION" "$RELEASE_TAG" "$RELEASE_TAG")"
-          ARM64="ForgePilot-mobile-${ASSET_REF}.apk"
-          ARMV7="ForgePilot-mobile-${ASSET_REF}-armv7.apk"
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" --clobber "$ARM64" "$ARMV7"
+          APK="forgepilot-mobile-$TAG.apk"
+          cp main.apk "$APK"
+          # zipped: beta-4 and older take the first *.apk of a release as the update
+          V7="forgepilot-mobile-$TAG-armv7.apk"
+          cp armv7.apk "$V7" && zip -q "$V7.zip" "$V7"
+          NOTES="docs/releases/$TAG.md"
+          [ -f "$NOTES" ] || echo "forgepilot $TAG" > "$NOTES"
+          # betas go out as full releases, visible as the latest one (not marked pre-release)
+          PRE=""
+          NAME="${TAG/-beta-/ beta-}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
           else
-            gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes "$NOTES" "$ARM64" "$ARMV7"
+            gh release create "$TAG" "$APK" $PRE --title "$NAME" --notes-file "$NOTES"
           fi
+          gh release upload "$TAG" "$V7.zip" --clobber

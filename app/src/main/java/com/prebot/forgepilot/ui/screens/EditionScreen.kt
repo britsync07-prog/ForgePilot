@@ -80,7 +80,7 @@ fun EditionScreen(nav: Nav) {
                     if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
-            // ForgePilot has two designs under one look: the new paper one and the classic night sky with pixel clouds
+            // forgepilot has two designs under one look: the new paper one and the classic night sky with pixel clouds
             if (Graph.prefs.edition == "cloud") {
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).border(1.dp, c.border, RoundedCornerShape(50)).padding(4.dp),
@@ -144,7 +144,7 @@ internal fun LookPreview(l: Look) {
                 Modifier.fillMaxWidth().height(28.dp).clip(if (l.compact || l.id == "claude") RoundedCornerShape(50) else r(12.dp)).background(p.surface).border(1.dp, p.border, if (l.compact || l.id == "claude") RoundedCornerShape(50) else r(12.dp)).padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Txt(if (l.id == "terminal") "Build · pickle" else "Ask anything", size = 10.sp, color = p.textDim, family = font, maxLines = 1)
+                Txt(if (l.id == "terminal") "Build, pickle" else "Ask anything", size = 10.sp, color = p.textDim, family = font, maxLines = 1)
                 Spacer(Modifier.weight(1f))
                 Box(Modifier.size(18.dp).clip(if (l.pill != null || l.frame != "claude") r(5.dp) else CircleShape).background(send))
             }

@@ -33,12 +33,12 @@ import java.util.concurrent.TimeUnit
 
 /**
  * One account on the phone and the computer: when the phone is on the same network as a paired
- * computer (Remote devices, QR from ForgePilot for desktop), chats and memory go both ways.
+ * computer (Remote devices, QR from forgepilot for desktop), chats and memory go both ways.
  *
  * Chats travel as `opencode export` JSON and come in with `opencode import`, which adds the
  * messages the other side lacks (so a chat continued on both sides ends up with both halves).
  * What changed is told by each chat's `updated` time against the last sync (the ledger); the
- * computer side is ForgePilot's SyncServer on the server port + 1. Memory: our shelves go there,
+ * computer side is forgepilot's SyncServer on the server port + 1. Memory: our shelves go there,
  * get merged, and the merged ones come back. Plain chats only: a project folder exists on one side.
  */
 object Sync {
@@ -87,19 +87,18 @@ object Sync {
 
     /** One computer: null when it isn't there, otherwise how many chats moved. */
     private suspend fun syncWith(d: Device): Int? {
-        val credential = Graph.devices.credential(d)
-        val url = syncBase(d.url)
-        val info = runCatching { JsonObjectOf(get("$url/sync/info", credential)) }.getOrNull() ?: return null
+        val url = okhttp3.HttpUrl.Builder().scheme("http").host(d.url.toHttpHost()).port(d.url.toPort() + 1).build().toString().trimEnd('/')
+        val info = runCatching { JsonObjectOf(get("$url/sync/info", d.password)) }.getOrNull() ?: return null
         val theirChats = (info["chats"] as? JsonPrimitive)?.content ?: return null
         val here = "http://127.0.0.1:${prefs.serverPort}" to prefs.serverPassword
-        val there = d.url.trimEnd('/') to credential
+        val there = d.url.trimEnd('/') to d.password
         val ledger = Ledger(d.id)
         val busyHere = Graph.chats.statuses.value.filterValues { it != "idle" }.keys
         val busyThere = runCatching { JsonObjectOf(get("${there.first}/session/status", there.second)).keys }.getOrDefault(emptySet())
         var moved = 0
 
         for ((id, upd) in chats(here, CHAT_DIR)) if (id !in busyHere && ledger["l:$id"] != upd) {
-            post("$url/sync/import", credential, export(here, CHAT_DIR, id).toString().toRequestBody(JSON))
+            post("$url/sync/import", d.password, export(here, CHAT_DIR, id).toString().toRequestBody(JSON))
             moved++
         }
         for ((id, upd) in chats(there, theirChats)) if (id !in busyThere && ledger["r:$id"] != upd) {
@@ -111,7 +110,7 @@ object Sync {
         chats(there, theirChats).forEach { (id, u) -> ledger["r:$id"] = u }
         ledger.save()
 
-        syncMemory(url, credential)
+        syncMemory(url, d.password)
         if (moved > 0) runCatching { Graph.chats.refreshSessions() }
         return moved
     }
@@ -151,7 +150,7 @@ object Sync {
         http.newCall(req).execute().use { r ->
             if (!r.isSuccessful) error("memory: HTTP ${r.code}") // i18n-ignore
             val tmp = File(Graph.paths.downloads, "sync-memory").apply { deleteRecursively(); mkdirs() }
-            MemoryIO.unzip(r.body?.byteStream() ?: error("Empty sync response"), tmp)
+            MemoryIO.unzip(r.body.byteStream(), tmp)
             // a computer that merges against the last sync sends the result to take as is (removals included)
             if (r.header("X-Memory-Exact") == "1") MemoryIO.replaceWith(tmp, Memory.dir()) else MemoryIO.import(tmp, Memory.dir()) // i18n-ignore
             tmp.deleteRecursively()
@@ -176,14 +175,16 @@ object Sync {
     private fun get(url: String, password: String): String =
         http.newCall(Request.Builder().url(url).header("Authorization", Credentials.basic("opencode", password)).build()).execute().use {
             if (!it.isSuccessful) error("HTTP ${it.code}")
-            it.body?.string().orEmpty()
+            it.body.string()
         }
 
     private fun post(url: String, password: String, body: okhttp3.RequestBody) =
         http.newCall(Request.Builder().url(url).header("Authorization", Credentials.basic("opencode", password)).post(body).build()).execute().use {
-            if (!it.isSuccessful) error("HTTP ${it.code}: ${it.body?.string().orEmpty().take(200)}")
+            if (!it.isSuccessful) error("HTTP ${it.code}: ${it.body.string().take(200)}")
         }
 
     private fun JsonObjectOf(text: String) = com.prebot.forgepilot.api.OcJson.parseToJsonElement(text) as JsonObject
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
+    private fun String.toHttpHost() = removePrefix("http://").removePrefix("https://").substringBefore('/').substringBeforeLast(':')
+    private fun String.toPort() = removePrefix("http://").removePrefix("https://").substringBefore('/').substringAfterLast(':', "").toIntOrNull() ?: 4096
 }

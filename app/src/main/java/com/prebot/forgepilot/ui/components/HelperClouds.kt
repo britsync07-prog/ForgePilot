@@ -214,7 +214,7 @@ private fun HelperCloud(sessionId: String, r: HelperRun, variant: Int) {
 }
 
 /**
- * A helper is a small ForgePilot: the mascot itself (same drawing, same shape), only smaller.
+ * A helper is a small forgepilot: the mascot itself (same drawing, same shape), only smaller.
  * The state shows in the eyes, as with the big one: glancing while it works, wide open while it
  * waits for your OK, "^" when done, "x" when it failed. The body stays still.
  * Each helper has its own color (by its model, [key]) and its own rhythm, so several side by side differ;
@@ -320,10 +320,11 @@ private fun HelperCard(r: HelperRun, variant: Int, close: () -> Unit) {
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Txt(Team.display(r.agent), size = 19.sp, weight = FontWeight.SemiBold, maxLines = 1)
-                Txt(listOf(Team.cost(ref), statusText(r.status)).joinToString("  ·  "), size = 13.sp, color = c.textDim, maxLines = 1)
+                Txt(listOf(Team.cost(ref), statusText(r.status)).joinToString(", "), size = 13.sp, color = c.textDim, maxLines = 1)
             }
             IconBtn(Ic.Close, close, contentDescription = com.prebot.forgepilot.data.I18n.t("Close"))
         }
+        Txt(Team.role(r.agent), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp), size = 14.sp, color = c.textDim, lineHeight = 20.sp)
         Box(Modifier.fillMaxWidth().height(1.dp).background(c.border))
         val child = r.childId
         val chat = remember(child) { child?.let { Graph.chats.chat(it) } }
@@ -409,7 +410,7 @@ private fun short(label: String): String {
     return if (t.length <= 20) t else t.take(19).trimEnd() + "…"
 }
 
-/** Helper body colors: soft and flat, each with its darker step; the main ForgePilot stays white. */
+/** Helper body colors: soft and flat, each with its darker step; the main forgepilot stays white. */
 private val HELPER_TINTS = listOf(
     Color(0xFFA9C8FF) to Color(0xFF7F9FD6),
     Color(0xFFA8E6C8) to Color(0xFF79B898),

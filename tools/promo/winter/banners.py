@@ -3,7 +3,7 @@ centred in the sky above it, the same warmth and grade as the film.
 
     python3 banners.py <video> <out dir>
 
-Writes ForgePilot-winter-tg.png (Telegram post, 1280x720) and ForgePilot-winter-readme.webp (README header, 1600x640).
+Writes forgepilot-winter-tg.png (Telegram post, 1280x720) and forgepilot-winter-readme.webp (README header, 1600x640).
 """
 import os
 import subprocess
@@ -50,15 +50,15 @@ def banner(src, W, H, fy, lines):
 def main(video, out):
     src = still(video)
     tg = banner(src, 1280, 720, 0.0, [
-        ("ForgePilot", "mark", 150, 150, 255, -0.035),
+        ("forgepilot", "mark", 150, 150, 255, -0.035),
         ("The winter update.", "inter6", 44, 252, 200, -0.03),
     ])
-    Image.fromarray(tg).save(os.path.join(out, "ForgePilot-winter-tg.png"))
+    Image.fromarray(tg).save(os.path.join(out, "forgepilot-winter-tg.png"))
     rd = banner(src, 1600, 640, 0.0, [
-        ("ForgePilot", "mark", 136, 112, 255, -0.035),
+        ("forgepilot", "mark", 136, 112, 255, -0.035),
         ("OpenCode on your phone and computer.", "inter6", 38, 206, 200, -0.03),
     ])
-    Image.fromarray(rd).save(os.path.join(out, "ForgePilot-winter-readme.webp"), quality=88)
+    Image.fromarray(rd).save(os.path.join(out, "forgepilot-winter-readme.webp"), quality=88)
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ object Downloader {
         val part = File(dest.path + ".part")
         client.newCall(Request.Builder().url(url).header("User-Agent", "opencode-mobile").build()).execute().use { r ->
             if (!r.isSuccessful) error("Download $url: HTTP ${r.code}")
-            val body = requireNotNull(r.body) { "Empty download response" }
+            val body = r.body
             val total = body.contentLength()
             val md = MessageDigest.getInstance("SHA-256")
             var done = 0L
@@ -62,6 +62,6 @@ object Downloader {
     fun getText(url: String): String =
         client.newCall(Request.Builder().url(url).header("User-Agent", "opencode-mobile").build()).execute().use {
             if (!it.isSuccessful) error("GET $url: HTTP ${it.code}")
-            it.body?.string().orEmpty()
+            it.body.string()
         }
 }

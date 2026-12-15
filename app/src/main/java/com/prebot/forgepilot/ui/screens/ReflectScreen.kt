@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 
 private val WEEKDAYS = mapOf(1 to "Sunday", 2 to "Monday", 3 to "Tuesday", 4 to "Wednesday", 5 to "Thursday", 6 to "Friday", 7 to "Saturday")
 
-/** Reflect: your year with ForgePilot, from the chat list on the phone. Kept out of the way until it can make a picture to share. */
+/** Reflect: your year with forgepilot, from the chat list on the phone. Kept out of the way until it can make a picture to share. */
 @Composable
 fun ReflectScreen(nav: Nav, onMenu: () -> Unit) {
     val c = Oc.c
@@ -66,7 +66,7 @@ fun ReflectScreen(nav: Nav, onMenu: () -> Unit) {
                 Txt("No chats in this time yet. Come back after a few.", Modifier.padding(24.dp), size = 16.sp, color = c.textDim)
                 return@Column
             }
-            SectionLabel("Your time with ForgePilot")
+            SectionLabel("Your time with forgepilot")
             Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Stat(s.topWeekday?.let { WEEKDAYS[it] } ?: "—", "Most active day", Modifier.weight(1f))
                 Stat(s.peakHour?.let { "%02d:00".format(it) } ?: "—", "Peak hour", Modifier.weight(1f))
@@ -74,7 +74,7 @@ fun ReflectScreen(nav: Nav, onMenu: () -> Unit) {
             }
             Spacer(Modifier.height(18.dp))
             Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Stat("${s.activeDays} / ${s.days}", "Days with ForgePilot", Modifier.weight(1f))
+                Stat("${s.activeDays} / ${s.days}", "Days with forgepilot", Modifier.weight(1f))
                 Stat("${s.longestStreak}", "Longest streak", Modifier.weight(1f))
                 Spacer(Modifier.weight(1f))
             }
@@ -95,7 +95,7 @@ fun ReflectScreen(nav: Nav, onMenu: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(28.dp))
-            Txt("ForgePilot can put this into words: it starts a chat with these numbers and your chat names.", Modifier.padding(horizontal = 24.dp), size = 14.sp, color = c.textDim, lineHeight = 20.sp)
+            Txt("forgepilot can put this into words: it starts a chat with these numbers and your chat names.", Modifier.padding(horizontal = 24.dp), size = 14.sp, color = c.textDim, lineHeight = 20.sp)
             Spacer(Modifier.height(12.dp))
             Box(Modifier.padding(horizontal = 20.dp)) {
                 Pill(if (asking) "Starting…" else "Write my summary", {

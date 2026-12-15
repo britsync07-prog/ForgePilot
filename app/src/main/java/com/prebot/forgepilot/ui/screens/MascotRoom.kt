@@ -164,7 +164,7 @@ private fun Room(onPlay: (String) -> Unit) {
         ChessShowcase(onPlay = { onPlay("chess") }, onHistory = { onPlay("chess-history") })
         Spacer(Modifier.height(14.dp))
 
-        // the one other game: ping-pong with the cloud itself, the one "Play with ForgePilot while you wait" leads to
+        // the one other game: ping-pong with the cloud itself, the one "Play with forgepilot while you wait" leads to
         Column(Modifier.fillMaxWidth().clip(Oc.round(16.dp)).border(1.dp, c.border, Oc.round(16.dp))) {
             GAME_CARDS.filter { it.first != "chess" }.forEach { (id, name, what) ->
                 MoreRow(name, what, { onPlay(id) }) {
@@ -196,7 +196,7 @@ private fun ChessShowcase(onPlay: () -> Unit, onHistory: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Txt("Chess", size = 24.sp, weight = FontWeight.SemiBold)
                 Txt(
-                    if (g.hasGame) rivalLabel(g.rival, g.level) + ", " + I18n.t("%d moves").format((g.moves.size + 1) / 2) else I18n.t("Play against ForgePilot or an AI model"),
+                    if (g.hasGame) rivalLabel(g.rival, g.level) + ", " + I18n.t("%d moves").format((g.moves.size + 1) / 2) else I18n.t("Play against forgepilot or an AI model"),
                     size = 13.sp, color = c.textDim, raw = true, maxLines = 1,
                 )
             }

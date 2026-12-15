@@ -92,7 +92,7 @@ import com.prebot.forgepilot.ui.theme.Ic
 import com.prebot.forgepilot.ui.theme.Oc
 
 /**
- * Chess against ForgePilot: the built-in engine at a level, or a model you pick, who can trash talk or stay quiet.
+ * Chess against forgepilot: the built-in engine at a level, or a model you pick, who can trash talk or stay quiet.
  * The board takes its colors from the app's accent. Tap a piece and then a square, or drag it. The game in
  * progress is saved after every move and comes back when you return.
  */
@@ -661,7 +661,7 @@ internal fun DrawScope.drawMiniBoard(board: IntArray, flip: Boolean, surface: Co
 }
 
 internal fun rivalLabel(rival: String, level: Int): String {
-    if (rival == "engine") return "ForgePilot, " + I18n.t(LEVELS[(level - 1).coerceIn(0, 4)].first).lowercase()
+    if (rival == "engine") return "forgepilot, " + I18n.t(LEVELS[(level - 1).coerceIn(0, 4)].first).lowercase()
     return Graph.catalog.provider(rival.substringBefore('/'))?.models?.get(rival.substringAfter('/'))?.name?.takeIf { it.isNotBlank() } ?: rival.substringAfter('/')
 }
 
@@ -675,7 +675,7 @@ private val LEVELS = listOf(
 
 private fun rivalName(): String {
     val r = ChessGame.rival
-    if (r == "engine") return "ForgePilot"
+    if (r == "engine") return "forgepilot"
     val (pid, mid) = r.split('/', limit = 2).let { (it.getOrNull(0) ?: "") to (it.getOrNull(1) ?: "") }
     return Graph.catalog.provider(pid)?.models?.get(mid)?.name?.takeIf { it.isNotBlank() } ?: mid
 }
@@ -705,7 +705,7 @@ private fun NewGamePage(onClose: () -> Unit, onDone: () -> Unit) {
 
             Label("Rival")
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ChoiceCard("ForgePilot", "Built-in engine, answers at once", engine, Modifier.weight(1f), { engine = true }) {
+                ChoiceCard("forgepilot", "Built-in engine, answers at once", engine, Modifier.weight(1f), { engine = true }) {
                     Canvas(Modifier.size(width = 34.dp, height = 20.dp)) { drawIconCloud(0f, 0f, size.width, CloudMood.Happy, 0f, 0f, INK, outline = if (c.isDark) null else INK) }
                 }
                 ChoiceCard("AI model", "Thinks longer, talks better", !engine, Modifier.weight(1f), { engine = false }) {
@@ -788,7 +788,7 @@ private fun NewGamePage(onClose: () -> Unit, onDone: () -> Unit) {
             Row(Modifier.fillMaxWidth().clip(Oc.round(14.dp)).border(1.dp, c.border, Oc.round(14.dp)).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Txt("Talk during the game", size = 15.sp)
-                    Txt("ForgePilot comments on your moves. You can turn it off during the game too.", size = 12.sp, color = c.textDim, lineHeight = 16.sp)
+                    Txt("forgepilot comments on your moves. You can turn it off during the game too.", size = 12.sp, color = c.textDim, lineHeight = 16.sp)
                 }
                 Spacer(Modifier.width(10.dp))
                 OcSwitch(talk) { talk = it }
@@ -848,7 +848,7 @@ internal fun DrawScope.drawPiece(p: Int, at: Offset, s: Float, alpha: Float = 1f
 }
 
 /**
- * A taken piece at [t] (0..1) of breaking apart: its picture cut into 6 × 6 blocks, ForgePilot's pixels, that burst
+ * A taken piece at [t] (0..1) of breaking apart: its picture cut into 6 × 6 blocks, forgepilot's pixels, that burst
  * out from the middle, fall and fade. The same square always breaks the same way.
  */
 private fun DrawScope.drawShards(p: Int, at: Offset, side: Float, t: Float, seed: Int) {

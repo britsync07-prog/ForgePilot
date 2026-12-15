@@ -108,6 +108,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val DRAWER_WIDTH = 0.94f
+/** The permanent chat list on a tablet or a phone on its side. */
+private val SIDE_WIDTH = 320.dp
 private const val DRAWER_SHRINK = 0.08f
 private const val DRAWER_CORNER = 28f
 
@@ -123,7 +125,7 @@ fun OcRoot() {
         }
     }
     val rt by Graph.runtime.state.collectAsState()
-    // where the finger last went down: ForgePilot's windows open right there
+    // where the finger last went down: forgepilot's windows open right there
     // before the first Mega search the whole app shakes once, then the risk notice opens
     val shakeX = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(com.prebot.forgepilot.data.MegaSearch.shake) {
@@ -140,6 +142,46 @@ fun OcRoot() {
         ToastHost()
         UndoHost()
         ReplyBanner()
+        if (Graph.prefs.onboarded && rt is RuntimeState.Running) StorageOffer()
+    }
+}
+
+/** After an update: "forgepilot takes 11.8 GB, 9 GB can go" with what exactly, once (StorageCheck). */
+@Composable
+private fun StorageOffer() {
+    val c = Oc.c
+    LaunchedEffect(Unit) { runCatching { com.prebot.forgepilot.runtime.StorageCheck.maybe() } }
+    val u by com.prebot.forgepilot.runtime.StorageCheck.offer.collectAsState()
+    val use = u ?: return
+    val scope = rememberCoroutineScope()
+    var freeing by remember { mutableStateOf(false) }
+    var undo by remember { mutableStateOf(use.snapshots > 200_000_000) }
+    fun gb(b: Long) = com.prebot.forgepilot.data.Attachments.human(b)
+    val gain = use.freeable + if (undo) use.snapshots else 0
+    com.prebot.forgepilot.ui.components.OcDialog(
+        com.prebot.forgepilot.data.I18n.t("forgepilot takes") + " " + gb(use.total),
+        { com.prebot.forgepilot.runtime.StorageCheck.offer.value = null },
+        if (freeing) "Freeing…" else com.prebot.forgepilot.data.I18n.t("Free") + " " + gb(gain),
+        if (freeing || gain <= 0) null else ({
+            freeing = true
+            scope.launch { runCatching { com.prebot.forgepilot.runtime.StorageCheck.free(undo) }; freeing = false; Graph.chats.toasts.tryEmit(com.prebot.forgepilot.data.I18n.t("Freed") + " " + gb(gain)) }
+        }),
+        dismissText = "Not now",
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Txt("Most of it can go without touching your chats, projects or settings:", size = 15.sp, color = c.textDim, lineHeight = 21.sp)
+            listOf("Download caches" to use.caches, "Previous OpenCode" to use.previous, "Package cache" to use.aptCache).filter { it.second > 10_000_000 }.forEach { (n, b) ->
+                Row(Modifier.fillMaxWidth()) { Txt(n, size = 15.sp, modifier = Modifier.weight(1f)); Txt(gb(b), size = 15.sp, color = c.textDim) }
+            }
+            if (use.snapshots > 10_000_000) Row(Modifier.fillMaxWidth().clip(Oc.round(10.dp)).clickable { undo = !undo }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Txt("Undo history (snapshots)", size = 15.sp)
+                    Txt(gb(use.snapshots) + ", " + com.prebot.forgepilot.data.I18n.t("past edits can't be undone after"), size = 13.sp, color = c.textDim)
+                }
+                com.prebot.forgepilot.ui.components.OcSwitch(undo) { undo = it }
+            }
+            Txt("Settings, OpenCode, Local server, Space used shows it any time.", size = 13.sp, color = c.textDim, lineHeight = 19.sp)
+        }
     }
 }
 
@@ -200,6 +242,7 @@ private fun Shell(rt: RuntimeState) {
                 "route:home" -> { drawer.close(); nav.root(Route.Home) }
                 "route:code" -> { drawer.close(); nav.root(Route.Code) }
                 "route:about" -> { drawer.close(); nav.root(Route.Settings); nav.push(Route.About) }
+                "route:server" -> { drawer.close(); nav.root(Route.Settings); nav.push(Route.Server) }
                 "route:memory" -> { drawer.close(); nav.root(Route.Memory) }
                 "route:drawer" -> drawer.open()
                 "route:onboarding" -> Graph.prefs.onboarded = false
@@ -217,7 +260,15 @@ private fun Shell(rt: RuntimeState) {
             Graph.chats.openRequest.value = null
         }
     }
-    val open = { scope.launch { drawer.open() }; Unit }
+    // tablets and phones on their side (issue #27): the chat list stays on the left beside the open chat, the menu
+    // button hides and shows it; on a phone held upright the side menu slides out over the screen as before
+    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+    val wide = cfg.screenWidthDp >= 840 || (cfg.screenWidthDp >= 600 && cfg.screenWidthDp > cfg.screenHeightDp)
+    var sideOpen by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
+    val wideNow by androidx.compose.runtime.rememberUpdatedState(wide)
+    val open = remember { { if (wideNow) sideOpen = !sideOpen else scope.launch { drawer.open() }; Unit } }
+    // turned upright again with the menu out: it doesn't stay hanging over the screen
+    LaunchedEffect(wide) { if (wide && drawer.isOpen) drawer.close() }
 
     // How far the drawer is out, 0..1: the screen behind follows it to the right and shrinks a little.
     var screenW by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
@@ -254,13 +305,27 @@ private fun Shell(rt: RuntimeState) {
         if (drawer.isOpen) scope.launch { drawer.close() } else nav.pop()
     }
 
+    androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
+    // the permanent list: the same side menu, standing beside the screen; picking a chat leaves it where it is
+    androidx.compose.animation.AnimatedVisibility(
+        wide && sideOpen,
+        enter = androidx.compose.animation.expandHorizontally(tween(Mo.MEDIUM, easing = Mo.Out)) + fadeIn(tween(Mo.SMALL, easing = Mo.Out)),
+        exit = androidx.compose.animation.shrinkHorizontally(tween(Mo.MEDIUM, easing = Mo.Out)) + fadeOut(tween(Mo.TAP, easing = Mo.Out)),
+    ) {
+        Row(Modifier.fillMaxHeight()) {
+            Box(Modifier.width(SIDE_WIDTH).fillMaxHeight().background(c.bg)) { DrawerContent(nav, shown = true) { } }
+            Box(Modifier.width(1.dp).fillMaxHeight().background(c.border))
+        }
+    }
+    // the same place in the tree in both layouts, so turning the tablet keeps the open chat and everything in it
+    Box(Modifier.weight(1f).fillMaxHeight()) {
     ModalNavigationDrawer(
         drawerState = drawer,
         // the swipe opens the drawer only on the home screen and in a chat (elsewhere it would fight with
         // scrolling, pages and back); while a finger is on the mascot it doesn't either: it's being petted and pulled
-        gesturesEnabled = drawer.isOpen || (drawerSwipe(nav.current) && !com.prebot.forgepilot.ui.components.MascotGrab.held),
+        gesturesEnabled = !wide && (drawer.isOpen || (drawerSwipe(nav.current) && !com.prebot.forgepilot.ui.components.MascotGrab.held)),
         drawerContent = {
-            ModalDrawerSheet(drawerContainerColor = c.bg, drawerShape = RectangleShape, windowInsets = WindowInsets(0), modifier = Modifier.fillMaxWidth(DRAWER_WIDTH)) {
+            if (!wide) ModalDrawerSheet(drawerContainerColor = c.bg, drawerShape = RectangleShape, windowInsets = WindowInsets(0), modifier = Modifier.fillMaxWidth(DRAWER_WIDTH)) {
                 DrawerContent(nav, shown = drawer.targetValue == DrawerValue.Open) { scope.launch { drawer.close() } }
             }
         },
@@ -316,7 +381,7 @@ private fun Shell(rt: RuntimeState) {
                               (slideOutHorizontally(tween(Mo.MEDIUM, easing = Mo.Out)) { -it / 4 } + fadeOut(tween(Mo.SMALL, 50, Mo.Out)))
                           nav.direction < 0 -> (slideInHorizontally(tween(Mo.MEDIUM, easing = Mo.Out)) { -it / 4 } + fadeIn(tween(Mo.SMALL, easing = Mo.Out))) togetherWith
                               (slideOutHorizontally(tween(Mo.MEDIUM, easing = Mo.Out)) { it / 5 } + fadeOut(tween(Mo.TAP, easing = Mo.Out)))
-                          // the new ForgePilot design: from the side menu the screen just rises 12dp as it shows, nothing scales
+                          // the new forgepilot design: from the side menu the screen just rises 12dp as it shows, nothing scales
                           almost -> (fadeIn(tween(Mo.SMALL, easing = Mo.Out)) + androidx.compose.animation.slideInVertically(tween(Mo.SMALL, easing = Mo.Out)) { rise }) togetherWith
                               fadeOut(tween(Mo.TAP, easing = Mo.Out))
                           // from the side menu (chat → settings and back): the new screen rises a little out of
@@ -379,6 +444,8 @@ private fun Shell(rt: RuntimeState) {
           ) { com.prebot.forgepilot.ui.components.TabBar(nav) }
           }
         }
+    }
+    }
     }
     ConnectPrompt(nav)
     com.prebot.forgepilot.ui.components.HelperHost()
@@ -489,6 +556,15 @@ private fun ServerBanner(rt: RuntimeState) {
     // the event stream dropped while the server runs: say so only if it doesn't come back at once
     var lost by remember { mutableStateOf(false) }
     LaunchedEffect(connected, rt) { lost = false; if (!connected && rt is RuntimeState.Running) { delay(2500); lost = true } }
+    // while it's lost, which side is it (issue #26): the server answers and only the stream of updates dropped,
+    // or the server itself is silent (often Android pausing it with the screen off)
+    val serverSilent by androidx.compose.runtime.produceState(false, lost) {
+        value = false
+        while (lost && remoteId.isEmpty()) {
+            value = runCatching { kotlinx.coroutines.withTimeout(4000) { Graph.api.healthVersion() } }.getOrNull() == null
+            delay(4000)
+        }
+    }
     // For a remote device the local server's state doesn't matter; what matters is whether we can reach it.
     val show = !online || (if (remoteId.isNotEmpty()) !connected else rt is RuntimeState.Starting || rt is RuntimeState.Crashed || rt is RuntimeState.Stopped || lost)
     Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 60.dp), contentAlignment = Alignment.TopCenter) {
@@ -502,13 +578,19 @@ private fun ServerBanner(rt: RuntimeState) {
             Row(
                 Modifier.padding(horizontal = 16.dp).clip(Oc.pill).background(c.surfaceHigh).border(1.dp, c.border, Oc.pill).animateContentSize(tween(Mo.SMALL, easing = Mo.Out))
                     .clickable(enabled = remoteId.isEmpty() && rt !is RuntimeState.Starting) {
-                        if (Graph.paths.localSupported) Graph.runtime.startServer() else Graph.chats.openRequest.value = "route:code"
+                        when {
+                            !Graph.paths.localSupported -> Graph.chats.openRequest.value = "route:code"
+                            // a silent server: its log and the background settings are on the Server screen
+                            lost && serverSilent -> Graph.chats.openRequest.value = "route:server"
+                            else -> Graph.runtime.startServer()
+                        }
                     }.padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (!online) { if (cloud) com.prebot.forgepilot.ui.components.MiniCloudIcon(22.dp, com.prebot.forgepilot.ui.components.MiniMood.Rain) else Ico(com.prebot.forgepilot.ui.theme.Ic.Globe, tint = c.textDim, size = 16.dp); Spacer(Modifier.width(10.dp)); Txt("No internet. Replies go on when it's back.", size = 14.sp, color = c.textDim) }
                 else if (remoteId.isNotEmpty()) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Reconnecting to ${Graph.devices.active()?.name ?: "the computer"}…", size = 14.sp, color = c.textDim) }
-                else if (lost && rt is RuntimeState.Running) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Reconnecting…", size = 14.sp, color = c.textDim) }
+                else if (lost && rt is RuntimeState.Running && serverSilent) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("The local server isn't answering. Tap for its log", size = 14.sp, color = c.textDim) }
+                else if (lost && rt is RuntimeState.Running) { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Server works, updates reconnecting…", size = 14.sp, color = c.textDim) }
                 else when (rt) {
                     is RuntimeState.Starting -> { Spinner(16.dp, stroke = 2.dp); Spacer(Modifier.width(10.dp)); Txt("Starting local server…", size = 14.sp) }
                     is RuntimeState.Crashed -> { if (cloud) { com.prebot.forgepilot.ui.components.MiniCloudIcon(22.dp, com.prebot.forgepilot.ui.components.MiniMood.Rain); Spacer(Modifier.width(10.dp)) }; Txt("Server crashed. Tap to restart", size = 14.sp, color = c.danger) }
@@ -520,7 +602,7 @@ private fun ServerBanner(rt: RuntimeState) {
     }
 }
 
-/** "Chat deleted · Undo" at the bottom for a few seconds after a delete. */
+/** "Chat deleted, Undo" at the bottom for a few seconds after a delete. */
 @Composable
 private fun UndoHost() {
     val c = Oc.c

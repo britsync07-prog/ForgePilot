@@ -25,14 +25,14 @@ object Dns {
     // link-local IPv6 needs an interface name glibc can't take from this file
     private fun own(lp: LinkProperties) = lp.dnsServers.filterNot { it is Inet6Address && it.isLinkLocalAddress }.mapNotNull { it.hostAddress }
 
-    fun write(paths: RuntimePaths, list: List<String>): Boolean {
+    fun write(paths: RuntimePaths, list: List<String>) {
         // glibc reads at most three servers
         val all = (list.take(2) + FALLBACK + "8.8.8.8").distinct().take(3)
         val text = all.joinToString("") { "nameserver $it\n" } + "options timeout:2 attempts:2\n"
         val f = paths.host("/etc/resolv.conf")
-        if (f.parentFile?.exists() != true) return false
-        if (runCatching { f.readText() }.getOrNull() == text) return true
-        return runCatching { f.delete(); f.writeText(text) }.isSuccess
+        if (f.parentFile?.exists() != true) return
+        if (runCatching { f.readText() }.getOrNull() == text) return
+        runCatching { f.delete(); f.writeText(text) }
     }
 
     fun watch(ctx: Context, paths: RuntimePaths) {

@@ -176,7 +176,7 @@ private fun DrawerHeader(go: (Route) -> Unit) {
             Avatar(44.dp) { go(Route.Profile) }
             Spacer(Modifier.width(14.dp))
             Txt(Graph.prefs.userName.ifBlank { "OpenCode" }, Modifier.weight(1f), size = 19.sp, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
-            // ForgePilot: settings at the top, new chat at the bottom by the search
+            // forgepilot: settings at the top, new chat at the bottom by the search
             if (Oc.look.id == "cloud") com.prebot.forgepilot.ui.components.KimiCircleBtn(Ic.Sliders, { go(Route.Settings) }, size = 48.dp)
             else com.prebot.forgepilot.ui.components.KimiCircleBtn(Ic.Edit, { go(Route.Home) }, size = 48.dp)
         }
@@ -213,7 +213,7 @@ private fun SessionRow(s: Session, status: String?, nav: Nav, close: () -> Unit)
     ) {
         SessionActionsMenu(s, actions) { actions = false }
         if (Oc.look.id == "cloud" && Graph.prefs.drawerChatIcons) {
-            // ForgePilot: icon by chat type
+            // forgepilot: icon by chat type
             Ico(
                 when (com.prebot.forgepilot.data.ChatKind.of(s)) {
                     com.prebot.forgepilot.data.ChatKind.Code -> Ic.Code

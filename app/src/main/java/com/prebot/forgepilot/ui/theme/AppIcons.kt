@@ -10,17 +10,17 @@ class AppIcon(val id: String, val label: String, val component: String, val bg: 
 
 /** The app's icon set: each one is a separate activity-alias in the manifest. */
 object AppIcons {
-    // only ForgePilot's own: plain on black and on white, and the winter pair, which is picked by hand and never switched to by itself
+    // only forgepilot's own: plain on black and on white, and the winter pair, which is picked by hand and never switched to by itself
     val all = listOf(
         // the alias everyone starts with shows the plain cloud; "cloud_dark" is the winter one (the ids stay, the pictures swapped)
-        AppIcon("look_cloud", "ForgePilot", "com.prebot.forgepilot.IconLookCloud", Color(0xFF000000), R.drawable.ic_fg_look_cloud),
-        AppIcon("cloud_light", "ForgePilot · light", "com.prebot.forgepilot.IconCloudLight", Color(0xFFF4F5F7), R.drawable.ic_fg_cloud_light),
-        AppIcon("cloud_dark", "ForgePilot · winter", "com.prebot.forgepilot.IconCloudDark", Color(0xFF000000), R.drawable.ic_fg_look_cloud_winter),
-        AppIcon("cloud_light_winter", "ForgePilot · winter light", "com.prebot.forgepilot.IconCloudLightWinter", Color(0xFFF4F5F7), R.drawable.ic_fg_cloud_light_winter),
+        AppIcon("look_cloud", "forgepilot", "com.prebot.forgepilot.IconLookCloud", Color(0xFF000000), R.drawable.ic_fg_look_cloud),
+        AppIcon("cloud_light", "forgepilot, light", "com.prebot.forgepilot.IconCloudLight", Color(0xFFF4F5F7), R.drawable.ic_fg_cloud_light),
+        AppIcon("cloud_dark", "forgepilot, winter", "com.prebot.forgepilot.IconCloudDark", Color(0xFF000000), R.drawable.ic_fg_look_cloud_winter),
+        AppIcon("cloud_light_winter", "forgepilot, winter light", "com.prebot.forgepilot.IconCloudLightWinter", Color(0xFFF4F5F7), R.drawable.ic_fg_cloud_light_winter),
     )
 
     /**
-     * An icon that was taken out reads as plain ForgePilot. Its alias stays in the manifest showing the ForgePilot
+     * An icon that was taken out reads as plain forgepilot. Its alias stays in the manifest showing the forgepilot
      * icon, so the launcher entry keeps working and nothing is switched (switching drops shortcuts on some launchers).
      */
     fun current(id: String): String = if (all.any { it.id == id }) id else "look_cloud"

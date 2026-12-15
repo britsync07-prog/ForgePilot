@@ -34,7 +34,7 @@ import com.prebot.forgepilot.ui.theme.Oc
 
 /** The games in the mascot's room: id, name and one line on what you do. */
 internal val GAME_CARDS = listOf(
-    Triple("chess", "Chess", "Play against ForgePilot or an AI model"),
+    Triple("chess", "Chess", "Play against forgepilot or an AI model"),
     Triple("pong", "Ping-pong", "Rally the ball against the cloud"),
 )
 

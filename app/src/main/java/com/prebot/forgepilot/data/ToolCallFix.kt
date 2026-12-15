@@ -50,7 +50,7 @@ object ToolCallFix {
         val resp = runCatching { client.newCall(req).execute() }.getOrElse { return status(out, 502) }
         resp.use { r ->
             if (!r.isSuccessful) {
-                val b = errorBody(provider, r.code, r.body?.string().orEmpty()).toByteArray()
+                val b = errorBody(provider, r.code, r.body.string()).toByteArray()
                 out.write("HTTP/1.1 ${r.code} Error\r\nContent-Type: application/json\r\nContent-Length: ${b.size}\r\nConnection: close\r\n\r\n".toByteArray())
                 out.write(b); out.flush(); return
             }
@@ -58,7 +58,7 @@ object ToolCallFix {
             // no length: the body ends when the connection closes, so the stream can go out line by line
             out.write("HTTP/1.1 ${r.code} OK\r\nContent-Type: $type\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n".toByteArray())
             out.flush()
-            val src = r.body?.source() ?: error("Empty tool response")
+            val src = r.body.source()
             if (!type.contains("event-stream")) { out.write(src.readByteArray()); out.flush(); return }
             val stream = Stream()
             while (true) {

@@ -52,7 +52,7 @@ import kotlin.math.sin
 
 /*
  * "Agent is working": each look has its own character, not just its own color:
- * Terminal: the TUI spinner and seconds; ChatGPT: a pulsing dot; Kimi and ForgePilot: the mascot thinks.
+ * Terminal: the TUI spinner and seconds; ChatGPT: a pulsing dot; Kimi and forgepilot: the mascot thinks.
  */
 
 /** Indicator for the look; null means the look uses the shared one (Claude icons). */
@@ -98,7 +98,7 @@ private fun TerminalThinking(work: Work, modifier: Modifier) {
         Txt(frames[f.toInt().coerceIn(0, frames.length - 1)].toString(), size = 15.sp, color = c.accent, family = Oc.mono)
         Spacer(Modifier.width(10.dp))
         Txt(work.label, size = 15.sp, family = Oc.mono)
-        Txt("  ${s}s · stop to interrupt", size = 13.sp, color = c.textDim, family = Oc.mono, maxLines = 1)
+        Txt("  ${s}s, stop to interrupt", size = 13.sp, color = c.textDim, family = Oc.mono, maxLines = 1)
     }
 }
 

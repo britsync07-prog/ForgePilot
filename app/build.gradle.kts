@@ -4,18 +4,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val releaseKeystoreFile = System.getenv("FORGEPILOT_KEYSTORE")
-    ?.takeIf { it.isNotBlank() }
-    ?.let(::file)
-    ?.takeIf { it.isFile }
-val releaseStorePassword = System.getenv("FORGEPILOT_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
-val releaseKeyAlias = System.getenv("FORGEPILOT_KEY_ALIAS")?.takeIf { it.isNotBlank() }
-val releaseKeyPassword = (System.getenv("FORGEPILOT_KEY_PASSWORD") ?: releaseStorePassword)
-    ?.takeIf { it.isNotBlank() }
-
 android {
     namespace = "com.prebot.forgepilot"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.prebot.forgepilot"
@@ -24,25 +15,14 @@ android {
         // and with targetSdk >= 29 Android forbids exec from app_data_file (same as Termux).
         // The APK is distributed as a file, not through Play.
         targetSdk = 28
-        versionCode = 18
-        versionName = "0.1.3"
+        versionCode = 16
+        versionName = "0.0.3 beta-6"
         // -Pabi=armeabi-v7a: a build for 32-bit phones without proot, it only connects to a computer
         ndk { abiFilters += (findProperty("abi") as String? ?: "arm64-v8a") }
     }
 
     // targetSdk 28: see above; not an error for an APK outside Play
     lint { disable += "ExpiredTargetSdkVersion" }
-
-    signingConfigs {
-        create("release") {
-            if (releaseKeystoreFile != null) {
-                storeFile = releaseKeystoreFile
-                releaseStorePassword?.let { storePassword = it }
-                releaseKeyAlias?.let { keyAlias = it }
-                releaseKeyPassword?.let { keyPassword = it }
-            }
-        }
-    }
 
     buildTypes {
         debug {
@@ -52,7 +32,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
+            // No own key yet: sign with the debug key so the APK installs on the phone.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -75,17 +56,6 @@ android {
         unitTests.isReturnDefaultValues = true
         // the screen shots tests (Robolectric) draw with the app's own fonts and pictures
         unitTests.isIncludeAndroidResources = true
-    }
-}
-
-val releaseSigningConfigured = releaseKeystoreFile != null &&
-    releaseStorePassword != null &&
-    releaseKeyAlias != null &&
-    releaseKeyPassword != null
-
-gradle.taskGraph.whenReady {
-    if (allTasks.any { it.name == "assembleRelease" || it.name == "bundleRelease" } && !releaseSigningConfigured) {
-        throw GradleException("Release signing is not configured: set FORGEPILOT_KEYSTORE* env vars")
     }
 }
 

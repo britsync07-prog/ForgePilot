@@ -1,18 +1,18 @@
 # Texts the check skips: never shown to people, or names that stay as they are in every language.
 # One per line: the exact text, re:<regex>, or file:<path under the sources>.
-file:com/prebot/forgepilot/ui/components/ProviderIcons.kt
-file:com/prebot/forgepilot/data/MegaGeo.kt
-file:com/prebot/forgepilot/data/ToolCallFix.kt
-file:com/prebot/forgepilot/runtime/ProotCommand.kt
-file:com/prebot/forgepilot/runtime/TarExtractor.kt
-file:com/prebot/forgepilot/runtime/Dns.kt
-file:com/prebot/forgepilot/runtime/RuntimePaths.kt
-file:com/prebot/forgepilot/data/Search.kt
-file:com/prebot/forgepilot/data/BugReport.kt
-file:com/prebot/forgepilot/ui/theme/Theme.kt
+file:app/ocmobile/ui/components/ProviderIcons.kt
+file:app/ocmobile/data/MegaGeo.kt
+file:app/ocmobile/data/ToolCallFix.kt
+file:app/ocmobile/runtime/ProotCommand.kt
+file:app/ocmobile/runtime/TarExtractor.kt
+file:app/ocmobile/runtime/Dns.kt
+file:app/ocmobile/runtime/RuntimePaths.kt
+file:app/ocmobile/data/Search.kt
+file:app/ocmobile/data/BugReport.kt
+file:app/ocmobile/ui/theme/Theme.kt
 # tool descriptions and results go to the agent; the titles and first sentences shown in Phone tools are in the
 # dictionaries by hand, so check them there when a tool is added
-file:com/prebot/forgepilot/data/PhoneBridge.kt
+file:app/ocmobile/data/PhoneBridge.kt
 # names: brands, products, languages in their own language, files
 Ollama
 Copilot

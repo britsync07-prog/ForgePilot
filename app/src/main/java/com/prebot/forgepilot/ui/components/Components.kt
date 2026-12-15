@@ -267,7 +267,7 @@ fun OcSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     // TalkBack reads it as a switch with its state
     val toggle = Modifier.toggleable(checked, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onChange)
     if (Oc.almost) {
-        // ForgePilot: an ink track with a paper knob when on, an outlined empty track when off
+        // forgepilot: an ink track with a paper knob when on, an outlined empty track when off
         val fill by animateColorAsState(if (checked) c.text else Color.Transparent, tween(Mo.SMALL, easing = Mo.Out), label = "fill")
         val knob by animateColorAsState(if (checked) c.bg else c.textDim, tween(Mo.SMALL, easing = Mo.Out), label = "knob")
         val kx by animateDpAsState(if (checked) 24.dp else 4.dp, tween(Mo.SMALL, easing = Mo.Out), label = "kx")
@@ -298,7 +298,7 @@ fun SettingsGroup(modifier: Modifier = Modifier, content: @Composable ColumnScop
     val c = Oc.c
     // gaps between rows are painted with the group background: that gives 1px lines without separate dividers
     val m = when {
-        // ForgePilot: a paper sheet with a 1px edge, rows split by 1px lines
+        // forgepilot: a paper sheet with a 1px edge, rows split by 1px lines
         Oc.almost -> modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.border).border(1.dp, c.border, RoundedCornerShape(20.dp))
         Oc.look.id == "chatgpt" -> modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(Oc.round(18.dp)).background(c.border)
         // the gaps between rows show the page colour, not the pictures drawn behind the page
@@ -333,7 +333,7 @@ fun SettingsRow(
     ) {
         if (leading != null) { leading(); Spacer(Modifier.width(16.dp)) }
         else if (icon != null) when {
-            // ForgePilot: the icon in a ring with a 1px line, a big flat target like the side menu
+            // forgepilot: the icon in a ring with a 1px line, a big flat target like the side menu
             almost -> {
                 Box(Modifier.size(42.dp).clip(CircleShape).border(1.dp, c.border, CircleShape), contentAlignment = Alignment.Center) { Ico(icon, tint = titleColor, size = 21.dp) }
                 Spacer(Modifier.width(16.dp))
@@ -349,7 +349,7 @@ fun SettingsRow(
             if (subtitle != null) Txt(subtitle, size = if (almost) 14.5.sp else 14.sp, color = c.textDim, modifier = Modifier.padding(top = 3.dp))
         }
         if (trailing != null) { Spacer(Modifier.width(12.dp)); trailing() }
-        // in ForgePilot every row that opens something says so with a chevron
+        // in forgepilot every row that opens something says so with a chevron
         if (chevron || (almost && onClick != null && trailing == null)) Ico(Ic.ChevronRight, tint = c.textDim, size = if (almost) 20.dp else 22.dp)
     }
 }
@@ -611,7 +611,7 @@ fun Monogram(id: String, name: String, size: Dp = 36.dp) {
 @Composable
 fun EmptyState(icon: ImageVector, title: String, text: String, modifier: Modifier = Modifier, mood: MiniMood = MiniMood.Idle) {
     Column(modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        // ForgePilot: the little cloud instead of a big icon, glancing about, looking, or under its own rain
+        // forgepilot: the little cloud instead of a big icon, glancing about, looking, or under its own rain
         if (Oc.look.id == "cloud" || Oc.almost) MiniCloudIcon(72.dp, mood) else Ico(icon, tint = Oc.c.textDim, size = 72.dp)
         Spacer(Modifier.height(24.dp))
         Txt(title, size = 22.sp, color = Oc.c.textDim, align = TextAlign.Center)

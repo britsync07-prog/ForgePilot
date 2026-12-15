@@ -85,7 +85,7 @@ fun CodeScreen(nav: Nav, onMenu: () -> Unit) {
         if (d.id == activeId || connecting != null) return
         connecting = d.id
         scope.launch {
-            val err = Graph.api.reachable(d.url, d.password, d.token)
+            val err = Graph.api.reachable(d.url, d.password)
             connecting = null
             if (err == null) Graph.devices.select(d.id) else Graph.chats.toasts.tryEmit("${d.name}: $err")
         }
@@ -255,7 +255,7 @@ private fun AddDeviceSheet(onDismiss: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     OcSheet(onDismiss, "Add device", skipHalf = false) {
         Column(Modifier.imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Txt("Control OpenCode on your computer. Run this command there to create OpenCode's secure one-time pairing QR:", size = 16.sp, color = c.textDim, lineHeight = 22.sp)
+            Txt("Control OpenCode that runs on your computer. On it, run this to start OpenCode and show a QR code:", size = 16.sp, color = c.textDim, lineHeight = 22.sp)
             Txt(QR_COMMAND, Modifier.clip(Oc.round(14.dp)).background(c.codeBg).padding(12.dp), size = 13.sp, family = Oc.mono)
             // QR scanner from Play services; without it the code can be opened with the phone's camera
             val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -269,7 +269,7 @@ private fun AddDeviceSheet(onDismiss: () -> Unit) {
                         com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(ctx, opts).startScan()
                             .addOnSuccessListener { b ->
                                 if (com.prebot.forgepilot.data.ConnectLink.offer(b.rawValue.orEmpty())) onDismiss()
-                                else error = "That's not a ForgePilot connection code"
+                                else error = "That's not a forgepilot connection code"
                             }
                             .addOnFailureListener { error = "The scanner isn't available. Point your camera app at the code instead." }
                     }.onFailure { error = "The scanner isn't available. Point your camera app at the code instead." }
@@ -308,4 +308,4 @@ private fun AddDeviceSheet(onDismiss: () -> Unit) {
 }
 
 /** Command for the computer: starts OpenCode with a password and shows a QR code for the phone. */
-private const val QR_COMMAND = "sh tools/connect-qr.sh" // i18n-ignore
+private const val QR_COMMAND = "curl -fsSL https://raw.githubusercontent.com/britsync07-prog/ForgePilot/master/tools/connect-qr.sh | sh" // i18n-ignore

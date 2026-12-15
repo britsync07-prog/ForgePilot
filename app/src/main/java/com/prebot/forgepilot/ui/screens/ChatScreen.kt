@@ -410,7 +410,7 @@ fun ChatScreen(id: String, nav: Nav, onMenu: () -> Unit) {
                             )
                             // while the agent works you can go play with the mascot
                             if (busy && Oc.look.id == "cloud") Txt(
-                                "Play with ForgePilot while you wait ›", size = 13.sp, color = c.textDim,
+                                "Play with forgepilot while you wait ›", size = 13.sp, color = c.textDim,
                                 modifier = Modifier.clip(Oc.round(8.dp)).clickable { nav.push(com.prebot.forgepilot.ui.Route.Mascot) }.padding(vertical = 4.dp),
                             )
                             retries[id]?.let { RetryCard(it, nav, onStop = { scope.launch { runCatching { Graph.chats.stop(id) } } }) }
@@ -452,10 +452,12 @@ fun ChatScreen(id: String, nav: Nav, onMenu: () -> Unit) {
         Box(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().onSizeChanged { topPad = with(dens) { it.height.toDp() } }
                 .drawBehind {
-                    val h = size.height + 36.dp.toPx()
+                    // solid under the bar, so no message runs into the model's name; soft only below it
+                    val h = size.height + 40.dp.toPx()
+                    val bar = size.height / h
                     drawRect(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            0f to shade.copy(alpha = 0.92f), 0.55f to shade.copy(alpha = 0.75f), 1f to shade.copy(alpha = 0f), endY = h,
+                            0f to shade, bar * 0.8f to shade.copy(alpha = 0.97f), bar to shade.copy(alpha = 0.85f), 1f to shade.copy(alpha = 0f), endY = h,
                         ),
                         size = androidx.compose.ui.geometry.Size(size.width, h),
                     )
@@ -556,7 +558,7 @@ fun ChatScreen(id: String, nav: Nav, onMenu: () -> Unit) {
             } else Box(Modifier.bottomBarPadding()) {
                 ComposerHost(
                     state = state, nav = nav, busy = busy || sendingNow, sessionId = id,
-                    placeholder = if (sendingNow) "Sending…" else if (editing != null) "Edit your message" else if (megaLive) "Add a hint while it searches" else if (busy) "Change something on the way" else if (Oc.look.id == "claude") "Reply or hold to talk" else "Reply to ${if (com.prebot.forgepilot.data.Persona.on) "ForgePilot" else "OpenCode"}…",
+                    placeholder = if (sendingNow) "Sending…" else if (editing != null) "Edit your message" else if (megaLive) "Add a hint while it searches" else if (busy) "Change something on the way" else if (Oc.look.id == "claude") "Reply or hold to talk" else "Reply to ${if (com.prebot.forgepilot.data.Persona.on) "forgepilot" else "OpenCode"}…",
                     dashed = incognito, floating = true,
                     onSend = {
                         val text = state.text.trim()
@@ -737,7 +739,7 @@ private fun RetryCard(r: com.prebot.forgepilot.data.RetryInfo, nav: Nav, onStop:
         if (free) Ic.Clock else Ic.Warning,
         if (free) "The free limit is used up" else if (dns) "No connection to the provider" else r.title ?: "The provider is not answering",
         if (free) com.prebot.forgepilot.data.I18n.t("OpenCode's server caps the built-in free models, and waiting doesn't always help. Another free model or your own provider goes on right away.") +
-            (if (vpn) " " + com.prebot.forgepilot.data.I18n.t("A VPN shares its address with other people, and the cap counts all of them. Add ForgePilot to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.") else "")
+            (if (vpn) " " + com.prebot.forgepilot.data.I18n.t("A VPN shares its address with other people, and the cap counts all of them. Add forgepilot to your VPN's exceptions (split tunneling) and the free models go out from your own address while the VPN stays on.") else "")
         else if (dns) "The phone couldn't look up the provider's address. Check the internet, or turn off the VPN or Private DNS for a moment."
         else "OpenCode keeps trying by itself. Stop it to send your next message with another model.",
         com.prebot.forgepilot.ui.components.Tone.Wait, Modifier.padding(top = 12.dp),

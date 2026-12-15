@@ -89,7 +89,7 @@ fun IntroHost() {
     LaunchedEffect(replay) { if (replay > 0) show = true }
     if (!show) return
     val look = Oc.look.id
-    // ForgePilot classic flies its cloud over to the home screen; the new design just settles and fades
+    // forgepilot classic flies its cloud over to the home screen; the new design just settles and fades
     val classic = look == "cloud" && com.prebot.forgepilot.ui.theme.Looks.classic
     val dur = when (look) { "terminal" -> 2300; "cloud" -> if (classic) 2800 else 1500; "kimi" -> 2200; else -> 2000 }
     val t = remember(replay) { Animatable(0f) }
@@ -98,7 +98,7 @@ fun IntroHost() {
         Intro.played = true
         t.snapTo(0f); fade.snapTo(1f)
         t.animateTo(1f, tween(dur, easing = LinearEasing))
-        // ForgePilot: the cloud flies over to the home screen, the exit is longer and smoother
+        // forgepilot: the cloud flies over to the home screen, the exit is longer and smoother
         fade.animateTo(0f, if (classic) tween(700, easing = androidx.compose.animation.core.FastOutSlowInEasing) else if (look == "cloud") tween(200) else tween(320))
         show = false
     }
@@ -361,11 +361,11 @@ private fun KimiIntro(t: Float) {
     }
 }
 
-// ---------- ForgePilot: the cloud drops in and settles, looks around, the name rises letter by letter ----------
+// ---------- forgepilot: the cloud drops in and settles, looks around, the name rises letter by letter ----------
 
 /**
- * The new ForgePilot splash on paper: the mascot drops a little and settles, blinks and glances left and
- * right, "ForgePilot" rises under it one letter at a time while a 1px line draws out from the middle, and
+ * The new forgepilot splash on paper: the mascot drops a little and settles, blinks and glances left and
+ * right, "forgepilot" rises under it one letter at a time while a 1px line draws out from the middle, and
  * "almost" shows at the bottom. On exit everything lifts 8 dp and fades. Flat color, no glow.
  */
 @Composable
@@ -393,7 +393,7 @@ private fun AlmostIntro(t: Float, exit: Float) {
             }
             Spacer(Modifier.height(28.dp))
             // each letter rises 0.3 em and darkens from the pale line color into ink; the last stays pale
-            val word = "ForgePilot"
+            val word = "forgepilot"
             Row {
                 word.forEachIndexed { i, ch ->
                     val k = seg(t, 0.22f + i * 0.045f, 0.42f + i * 0.045f)

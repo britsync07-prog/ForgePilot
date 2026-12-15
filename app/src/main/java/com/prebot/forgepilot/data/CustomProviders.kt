@@ -28,7 +28,7 @@ object CustomProviders {
 
     const val POLLINATIONS_KEY_ID = "pollinations-key"
     const val POLLINATIONS_BASE = "https://gen.pollinations.ai/v1"
-    private const val MARK = "ForgePilot-custom"
+    private const val MARK = "forgepilot-custom"
 
     /** context and output: what the server says about the model in GET /models, 0 when it doesn't. */
     class Model(val id: String, val name: String, val context: Long = 0, val output: Long = 0)
@@ -53,7 +53,8 @@ object CustomProviders {
 
     /** "http://host:11434" for Ollama becomes ".../v1"; a trailing slash goes. */
     fun normalize(kind: Kind, url: String): String {
-        var u = Net.normalize(url).trimEnd('/')
+        var u = url.trim().trimEnd('/')
+        if (u.isNotEmpty() && !u.startsWith("http")) u = "http://$u"
         if (kind == Kind.Ollama && !u.endsWith("/v1")) u += "/v1"
         return u
     }
@@ -62,7 +63,7 @@ object CustomProviders {
 
     /** Asks the server which models it has (GET /models); an empty list when it doesn't say. */
     suspend fun fetchModels(kind: Kind, base: String, key: String): List<Model> = withContext(Dispatchers.IO) {
-        val c = java.net.URL("${Net.enforce(base)}/models").openConnection() as java.net.HttpURLConnection
+        val c = java.net.URL("$base/models").openConnection() as java.net.HttpURLConnection
         c.connectTimeout = 8000; c.readTimeout = 15000
         if (key.isNotBlank()) {
             if (kind == Kind.Anthropic) { c.setRequestProperty("x-api-key", key); c.setRequestProperty("anthropic-version", "2023-06-01") }
@@ -112,6 +113,32 @@ object CustomProviders {
                                 limit(m.context, m.output)
                                 // a paid service shouldn't be counted as free when a free model is looked for
                                 if (priced) putJsonObject("cost") { put("input", 0.15); put("output", 0.6) }
+                            }
+                        }
+                    }
+                }
+            }
+        })
+        runCatching { Graph.api.disposeAll() }
+        runCatching { Graph.catalog.refresh() }
+    }
+
+    /**
+     * Model ids typed by hand for any connected provider, also a built-in one (OpenAI, OpenRouter…): a model the
+     * catalogue doesn't list yet, or one your plan has under another name. Added to that provider in the config.
+     */
+    suspend fun addModels(providerId: String, ids: List<String>) {
+        if (ids.isEmpty()) return
+        Graph.api.patchGlobalConfig(buildJsonObject {
+            putJsonObject("provider") {
+                putJsonObject(providerId) {
+                    putJsonObject("models") {
+                        ids.forEach { mid ->
+                            putJsonObject(mid) {
+                                put("name", mid); put("tool_call", true)
+                                if (thinks(mid)) put("reasoning", true)
+                                if (sees(mid)) seeing()
+                                limit()
                             }
                         }
                     }
@@ -186,6 +213,25 @@ object CustomProviders {
             runCatching { Graph.api.disposeAll() }
             runCatching { Graph.catalog.refresh() }
         }
+    }
+
+    /** The address a provider was given in the config, null when it uses its own default one. */
+    suspend fun baseUrl(id: String): String? =
+        ((((Graph.api.config()["provider"] as? JsonObject)?.get(id) as? JsonObject)?.get("options") as? JsonObject)?.get("baseURL") as? JsonPrimitive)?.content
+
+    /**
+     * A connected provider's address and key changed in place, models kept: empty means leave it as it is. Your
+     * own servers keep the key in the config, built-in providers in OpenCode's sign-ins.
+     */
+    suspend fun edit(id: String, base: String, key: String) {
+        val custom = isCustom(id, runCatching { Graph.api.config() }.getOrNull())
+        if (base.isNotBlank() || custom && key.isNotBlank()) Graph.api.patchGlobalConfig(buildJsonObject {
+            putJsonObject("provider") { putJsonObject(id) { putJsonObject("options") {
+                if (base.isNotBlank()) put("baseURL", base.trim().trimEnd('/').let { if (it.startsWith("http")) it else "http://$it" })
+                if (custom && key.isNotBlank()) put("apiKey", key.trim())
+            } } }
+        })
+        if (!custom && key.isNotBlank()) Graph.api.setApiKey(id, key.trim())
     }
 
     /** OpenCode merges config patches, so a provider can't be deleted from it: it is switched off instead. */

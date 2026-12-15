@@ -5,9 +5,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
-/** A remote OpenCode server. Pairing stores a session token; legacy manual connections store a password. */
+/** A remote OpenCode server (for example a computer): an address like http://192.168.0.5:4096 and a password. */
 @Serializable
-data class Device(val id: String, val name: String, val url: String, val password: String, val token: String? = null)
+data class Device(val id: String, val name: String, val url: String, val password: String)
 
 /**
  * Remote control: the app can work not only with the local server in proot
@@ -29,13 +29,11 @@ class Devices(private val prefs: Prefs) {
     fun active(): Device? = list.value.firstOrNull { it.id == activeId.value }
     val isRemote get() = active() != null
 
-    fun add(name: String, url: String, password: String, token: String? = null): Device {
-        val d = Device(java.util.UUID.randomUUID().toString().take(8), name.trim().ifBlank { host(url) }, normalize(url), password, token)
+    fun add(name: String, url: String, password: String): Device {
+        val d = Device(java.util.UUID.randomUUID().toString().take(8), name.trim().ifBlank { host(url) }, normalize(url), password)
         save(list.value + d)
         return d
     }
-
-    fun credential(device: Device): String = device.token ?: device.password
 
     fun remove(id: String) {
         if (activeId.value == id) select("")
@@ -54,7 +52,8 @@ class Devices(private val prefs: Prefs) {
 
     companion object {
         fun normalize(raw: String): String {
-            var u = Net.enforce(Net.normalize(raw))
+            var u = raw.trim().trimEnd('/')
+            if (!u.startsWith("http://") && !u.startsWith("https://")) u = "http://$u"
             // address without a port: the default opencode serve port
             val hostPart = u.substringAfter("://").substringBefore('/')
             if (!hostPart.contains(':') && u.startsWith("http://")) u = u.replaceFirst(hostPart, "$hostPart:4096")

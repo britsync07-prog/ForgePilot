@@ -85,7 +85,7 @@ object Updater {
             // 403/429: the API's limit of 60 checks an hour per address, which a whole mobile network shares
             if (r.code == 403 || r.code == 429) return fromFeed()
             if (!r.isSuccessful) error("GitHub answered HTTP ${r.code}")
-            r.body?.string().orEmpty()
+            r.body.string()
         }
         return Json.parseToJsonElement(body).jsonArray.mapNotNull { e ->
             val o = e.jsonObject
@@ -103,14 +103,14 @@ object Updater {
 
     /**
      * The releases feed is a plain page with no such limit. It has no file list, so the APK is the one the
-     * release workflow names "ForgePilot-mobile-<tag>.apk", and the notes are shown without formatting.
+     * release workflow names "forgepilot-mobile-<tag>.apk", and the notes are shown without formatting.
      */
     private fun fromFeed(): Release? {
         if (android.os.Build.SUPPORTED_64_BIT_ABIS.isEmpty()) return null
         val req = Request.Builder().url("https://github.com/$REPO/releases.atom").header("User-Agent", "opencode-mobile").build()
         val xml = http.newCall(req).execute().use { r ->
             if (!r.isSuccessful) error("GitHub answered HTTP ${r.code}")
-            r.body?.string().orEmpty()
+            r.body.string()
         }
         return Regex("<entry>(.*?)</entry>", RegexOption.DOT_MATCHES_ALL).findAll(xml).mapNotNull { m ->
             val e = m.groupValues[1]
@@ -120,7 +120,7 @@ object Updater {
             Release(
                 tag = tag, name = unescape(title).ifBlank { tag },
                 notes = unescape(unescape(notes).replace("<li>", "- ").replace(Regex("<[^>]+>"), "")).replace(Regex("\n{3,}"), "\n\n").trim(),
-                apkUrl = "https://github.com/$REPO/releases/download/$tag/ForgePilot-mobile-$tag.apk", size = 0,
+                apkUrl = "https://github.com/$REPO/releases/download/$tag/forgepilot-mobile-$tag.apk", size = 0,
                 page = "https://github.com/$REPO/releases/tag/$tag",
             )
         }.maxWithOrNull { a, b -> compare(a.tag, b.tag) }
@@ -141,12 +141,12 @@ object Updater {
 
     private fun JsonObject.str(k: String) = this[k]?.jsonPrimitive?.content.orEmpty()
 
-    /** "v0.0.1-beta-3" vs "0.0.1 beta-2": numbers first, then the stage (alpha < beta < rc < release) and its number. */
+    /** "v0.0.1-beta-3" vs "0.0.1 beta-2": numbers first, then the stage (alpha < beta < rc < release), its number and a fix after it (beta-5.1). */
     fun compare(a: String, b: String): Int {
         fun key(v: String): List<Int> {
-            val m = Regex("""(\d+)\.(\d+)(?:\.(\d+))?(?:[\s._-]*(alpha|beta|rc)[\s._-]*(\d+)?)?""", RegexOption.IGNORE_CASE).find(v) ?: return listOf(0, 0, 0, 0, 0)
+            val m = Regex("""(\d+)\.(\d+)(?:\.(\d+))?(?:[\s._-]*(alpha|beta|rc)[\s._-]*(\d+)?(?:\.(\d+))?)?""", RegexOption.IGNORE_CASE).find(v) ?: return listOf(0, 0, 0, 0, 0, 0)
             val stage = when (m.groupValues[4].lowercase()) { "alpha" -> 0; "beta" -> 1; "rc" -> 2; else -> 3 }
-            return listOf(m.groupValues[1].toInt(), m.groupValues[2].toInt(), m.groupValues[3].toIntOrNull() ?: 0, stage, m.groupValues[5].toIntOrNull() ?: 0)
+            return listOf(m.groupValues[1].toInt(), m.groupValues[2].toInt(), m.groupValues[3].toIntOrNull() ?: 0, stage, m.groupValues[5].toIntOrNull() ?: 0, m.groupValues[6].toIntOrNull() ?: 0)
         }
         val ka = key(a); val kb = key(b)
         for (i in ka.indices) if (ka[i] != kb[i]) return ka[i].compareTo(kb[i])
