@@ -115,6 +115,7 @@ fun Onboarding() {
         when (acc) {
             "github" -> Graph.chats.openRequest.value = "route:connect:github-copilot"
             "google" -> Graph.chats.openRequest.value = "route:connect:google"
+            "free" -> Graph.chats.openRequest.value = "route:console:"
             "opencode" -> Graph.chats.openRequest.value = "route:console:"
         }
     }

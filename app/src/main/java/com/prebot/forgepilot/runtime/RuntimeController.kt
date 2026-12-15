@@ -191,8 +191,14 @@ class RuntimeController(
             val pb = ProcessBuilder(cmd).redirectErrorStream(true)
             pb.environment().putAll(proot.env())
             val p = try { pb.start() } catch (e: Exception) {
-                state.value = RuntimeState.Crashed("Could not start proot: ${e.message}")
-                return@withContext
+                val message = "Could not start proot: ${e.message}"
+                logLine(message) // i18n-ignore
+                state.value = RuntimeState.Crashed(message)
+                val now = System.currentTimeMillis()
+                if (now - windowStart > 120_000) { failures = 0; windowStart = now }
+                failures++
+                delay((1500L * failures).coerceAtMost(30_000))
+                continue
             }
             process = p
             val reader = launch { runCatching { p.inputStream.bufferedReader().forEachLine { logLine(it) } } }
